@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ควิส NBA จากง่ายไปยาก</title>
+<meta name="claude:search" content="ควิสบาสเกตบอล NBA ภาษาไทยแบบปรนัย เลือกหมวดได้ เช่น ฉายา กฎ ท่าไม้ตาย ชื่อทีมเดิม สนาม คู่ชิงไฟนอล และการย้ายทีม ตอบแล้วเฉลยทันที หน้าตาแบบป้ายคะแนนบนพื้นสนาม. NBA trivia quiz in Thai.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3e3c8;--card:#fffdf8;--ink:#17203a;--line:#d9c39b;--hot:#d9541a;--ok:#177a45;--no:#b3261e;--board:#17203a;--led:#ffc43d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1226;--card:#1b2444;--ink:#f4f1ea;--line:#39446e;--hot:#ff8440;--ok:#5fd394;--no:#ff857c;--board:#05070f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1226;--card:#1b2444;--ink:#f4f1ea;--line:#39446e;--hot:#ff8440;--ok:#5fd394;--no:#ff857c;--board:#05070f}
+*{box-sizing:border-box}
+body{margin:0;background:repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--line) 35%,transparent) 46px 48px),var(--bg);color:var(--ink);font:17px/1.55 Sarabun,sans-serif;min-height:100vh}
+main{max-width:32rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--board);color:#fff;padding:.6rem 1.2rem;border-radius:20px;border:3px solid var(--hot);font:700 1.5rem Chakra Petch,sans-serif}
+#score{font-size:2.6rem;color:var(--led);text-shadow:0 0 12px var(--led)}
+#bar{height:10px;margin:.9rem 0 0;background:var(--line);border-radius:9px;overflow:hidden}
+#fill{display:block;height:100%;width:0;background:var(--hot);transition:width .3s}
+#meta{margin:.6rem 0;text-align:center;font-weight:600}
+h1{margin:0 0 1rem;padding:1.4rem 1rem;text-align:center;font:600 1.3rem/1.55 Sarabun,sans-serif;background:var(--card);border-radius:22px;border-bottom:6px solid var(--hot)}
+button{display:block;width:100%;margin:.65rem 0;padding:.85rem 1rem;text-align:left;font:600 1rem/1.4 Sarabun,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);cursor:pointer}
+button:active:enabled{transform:translateY(4px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--hot)}
+button:disabled{cursor:default}
+#opts{counter-reset:o}
+#opts button:not(.menu):not(.pk)::before{counter-increment:o;content:counter(o,upper-alpha);display:inline-block;width:2rem;line-height:2rem;margin-right:.75rem;text-align:center;border-radius:50%;background:var(--board);color:var(--led)}
+#opts.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.menu{margin:0;text-align:center;white-space:pre-line;min-height:6rem;font-size:1.05rem}
+.menu:first-child{grid-column:1/-1;background:var(--hot);border-color:var(--hot);color:var(--card)}
+.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card));animation:pop .35s}
+.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 20%,var(--card));animation:shake .35s}
+#why:not(:empty){background:var(--card);padding:.8rem 1rem;border-radius:14px}
+#next{text-align:center;background:var(--board);color:#fff;border-color:var(--board)}
+#next[hidden]{display:none}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#why{white-space:pre-line}
+#opts.grid .pk{grid-column:1/-1;text-align:center;background:var(--board);color:var(--led)}
+.menu:nth-child(12){grid-column:1/-1}
+</style>
+</head>
+<body>
+<main>
+<header><span>ควิส NBA</span><span id="score" aria-label="คะแนน">0</span></header>
+<div id="bar"><i id="fill"></i></div>
+<p id="meta"></p>
+<h1 id="q"></h1>
+<div id="opts"></div>
+<p id="why" aria-live="polite"></p>
+<button id="next" hidden></button>
+</main>
+<script>
+// ตัวเลือกแรกคือคำตอบที่ถูก แล้วค่อยสลับตอนแสดง
+const Q=[
+["ง่าย","Stephen Curry โด่งดังที่สุดเรื่องอะไร",["การชู้ตสามแต้ม","การดังก์ที่รุนแรง","การบล็อกใต้แป้น","การเก็บรีบาวด์"],"Curry ทำสามแต้มรวมสูงสุดตลอดกาลของ NBA"],
+["ง่าย","ผู้เล่นคนใดมีฉายา Greek Freak",["Giannis Antetokounmpo","Nikola Jokic","Luka Doncic","Joel Embiid"],"Giannis เกิดและเติบโตในกรีซ"],
+["ง่าย","LeBron James เริ่มเล่น NBA กับทีมใด",["Cleveland Cavaliers","Miami Heat","Los Angeles Lakers","Chicago Bulls"],"Cavaliers เลือก LeBron เป็นอันดับ 1 ในดราฟต์ปี 2003"],
+["ง่าย","Nikola Jokic มาจากประเทศใด",["เซอร์เบีย","โครเอเชีย","สโลวีเนีย","กรีซ"],"Jokic เป็นชาวเซอร์เบีย"],
+["ปานกลาง","ใครทำแต้มรวมฤดูกาลปกติสูงสุดตลอดกาล",["LeBron James","Kareem Abdul-Jabbar","Kobe Bryant","Michael Jordan"],"LeBron แซงสถิติของ Kareem ในปี 2023"],
+["ปานกลาง","ทีมใดได้แชมป์ NBA มากที่สุด",["Boston Celtics","Los Angeles Lakers","Golden State Warriors","Chicago Bulls"],"Celtics มี 18 สมัย ส่วน Lakers มี 17 สมัย"],
+["ปานกลาง","Kobe Bryant ทำแต้มสูงสุดในเกมเดียวได้กี่แต้ม",["81 แต้ม","60 แต้ม","73 แต้ม","100 แต้ม"],"81 แต้มใส่ Toronto Raptors ในปี 2006"],
+["ปานกลาง","Dirk Nowitzki เล่นให้ทีมใดตลอดอาชีพใน NBA",["Dallas Mavericks","San Antonio Spurs","Houston Rockets","Phoenix Suns"],"Dirk อยู่กับ Mavericks 21 ฤดูกาล"],
+["ปานกลาง","ทีมใดคว้าแชมป์ NBA ปี 2019",["Toronto Raptors","Golden State Warriors","Milwaukee Bucks","Cleveland Cavaliers"],"Raptors นำโดย Kawhi Leonard ชนะ Warriors"]];
+// ฉายา: ระดับ, ฉายา, ตัวเลือก (ตัวแรกถูก)
+[["ง่าย","King James","LeBron James,James Harden,Kevin Durant,Stephen Curry"],
+["ง่าย","Black Mamba","Kobe Bryant,Dwyane Wade,Allen Iverson,Michael Jordan"],
+["ง่าย","Shaq","Shaquille O’Neal,Dwight Howard,Patrick Ewing,Yao Ming"],
+["ง่าย","Chef Curry","Stephen Curry,Klay Thompson,Damian Lillard,Kyrie Irving"],
+["ง่าย","The Beard","James Harden,LeBron James,Steven Adams,Anthony Davis"],
+["ง่าย","The Joker","Nikola Jokic,Luka Doncic,Joel Embiid,Jamal Murray"],
+["ปานกลาง","Slim Reaper","Kevin Durant,Giannis Antetokounmpo,Kawhi Leonard,Paul George"],
+["ปานกลาง","The Answer","Allen Iverson,Ray Allen,Tracy McGrady,Vince Carter"],
+["ปานกลาง","Flash","Dwyane Wade,Russell Westbrook,Derrick Rose,John Wall"],
+["ปานกลาง","The Claw","Kawhi Leonard,Paul George,Jimmy Butler,Draymond Green"],
+["ปานกลาง","The Process","Joel Embiid,Ben Simmons,Zion Williamson,Anthony Davis"],
+["ปานกลาง","Ant-Man","Anthony Edwards,Anthony Davis,Ja Morant,Devin Booker"],
+["ยาก","The Big Fundamental","Tim Duncan,Kevin Garnett,David Robinson,Dirk Nowitzki"],
+["ยาก","The Truth","Paul Pierce,Kevin Garnett,Ray Allen,Carmelo Anthony"]]
+.forEach(([lv,n,c])=>{const a=c.split(",");Q.push([lv,`ฉายา “${n}” คือใคร`,a,`“${n}” คือฉายาของ ${a[0]}`])});
+[["ง่าย","ทีมบาสลงสนามพร้อมกันฝั่งละกี่คน","5 คน,4 คน,6 คน,7 คน","ฝั่งละ 5 คน"],
+["ง่าย","Yao Ming มาจากประเทศใด","จีน,ญี่ปุ่น,เกาหลีใต้,ไต้หวัน","Yao เป็นเซ็นเตอร์ชาวจีนของ Rockets"],
+["ง่าย","Victor Wembanyama มาจากประเทศใด","ฝรั่งเศส,สเปน,แคนาดา,เยอรมนี","Wemby เป็นชาวฝรั่งเศส"],
+["ง่าย","Luka Doncic มาจากประเทศใด","สโลวีเนีย,เซอร์เบีย,โครเอเชีย,สเปน","Luka เป็นชาวสโลวีเนีย"],
+["ปานกลาง","Kobe Bryant ถูกรีไทร์เสื้อเบอร์ใด","8 และ 24,23 และ 24,8 และ 33,10 และ 24","Lakers รีไทร์ทั้งเบอร์ 8 และ 24"],
+["ปานกลาง","ทีมใดชนะ 73 เกมในฤดูกาลปกติ 2015-16","Golden State Warriors,Chicago Bulls,San Antonio Spurs,Cleveland Cavaliers","Warriors ชนะ 73 แพ้ 9"],
+["ปานกลาง","ทีมใดพลิกจากตาม 1-3 คว้าแชมป์ปี 2016","Cleveland Cavaliers,Golden State Warriors,Miami Heat,Toronto Raptors","Cavaliers ของ LeBron พลิกชนะ Warriors"],
+["ปานกลาง","ทีมใดได้แชมป์ปี 2021","Milwaukee Bucks,Phoenix Suns,Brooklyn Nets,Los Angeles Lakers","Giannis พา Bucks ชนะ Suns"],
+["ปานกลาง","ทีมใดได้แชมป์ปี 2023","Denver Nuggets,Miami Heat,Boston Celtics,Golden State Warriors","เป็นแชมป์สมัยแรกของ Nuggets"],
+["ปานกลาง","ทีมใดได้แชมป์ปี 2024","Boston Celtics,Dallas Mavericks,Denver Nuggets,Indiana Pacers","Celtics ชนะ Mavericks"],
+["ปานกลาง","ทีมใดได้แชมป์ปี 2025","Oklahoma City Thunder,Indiana Pacers,Boston Celtics,New York Knicks","Thunder ชนะ Pacers ใน 7 เกม"],
+["ยาก","ใครทำ 37 แต้มในควอเตอร์เดียว","Klay Thompson,Stephen Curry,Kobe Bryant,Devin Booker","Klay ทำใส่ Kings ในปี 2015"]]
+.forEach(([lv,q,c,e])=>Q.push([lv,q,c.split(","),e]));
+const add=(cat,rows)=>rows.trim().split("\n").forEach(r=>{const [l,q,c,e]=r.split("|");Q.push([R0[l],q,c.split(","),e,cat])});
+const R0=["ง่าย","ปานกลาง","ยาก"];
+add("กฎ",`
+0|ช็อตคล็อกใน NBA มีกี่วินาที|24,30,35,20|ทีมบุกมีเวลา 24 วินาที
+0|ผู้เล่นฟาวล์ครบกี่ครั้งต้องออกจากเกม|6,5,4,7|NBA ให้ฟาวล์ได้ครบ 6 ครั้ง
+0|หนึ่งควอเตอร์ของ NBA ยาวกี่นาที|12,10,15,20|4 ควอเตอร์ ควอเตอร์ละ 12 นาที
+1|ต่อเวลาพิเศษหนึ่งช่วงยาวกี่นาที|5,3,10,12|โอเวอร์ไทม์ช่วงละ 5 นาที
+1|ต้องพาบอลข้ามครึ่งสนามภายในกี่วินาที|8,10,5,12|NBA ใช้กฎ 8 วินาที
+1|โดนฟาวล์ตอนชู้ตสามแต้มแล้วไม่ลง ได้ชู้ตโทษกี่ลูก|3,2,1,4|ได้ 3 ลูกตามแต้มที่พยายามชู้ต
+2|ห่วงบาสสูงจากพื้นเท่าไร|3.05 เมตร,2.75 เมตร,3.25 เมตร,3.50 เมตร|เท่ากับ 10 ฟุต`);
+add("ท่าไม้ตาย",`
+1|ท่าเฟดอะเวย์ขาเดียวเป็นของใคร|Dirk Nowitzki,Tim Duncan,Pau Gasol,Kevin Love|เป็นท่าประจำตัวของ Dirk
+0|ใครขึ้นชื่อเรื่องสเต็ปแบ็กสามแต้ม|James Harden,Rudy Gobert,Ben Simmons,Draymond Green|สเต็ปแบ็กคืออาวุธหลักของ Harden
+2|ใครทำให้ยูโรสเต็ปเป็นที่นิยมใน NBA|Manu Ginobili,Tony Parker,Steve Nash,Jason Kidd|Ginobili ทำให้ท่านี้แพร่หลาย
+2|ใครบล็อกแล้วชอบส่ายนิ้ว|Dikembe Mutombo,Ben Wallace,Alonzo Mourning,Dwight Howard|ท่าส่ายนิ้วของ Mutombo`);
+add("ชื่อทีมเดิม",`
+0|Oklahoma City Thunder เคยใช้ชื่ออะไร|Seattle SuperSonics,Vancouver Grizzlies,Buffalo Braves,Kansas City Kings|ย้ายจาก Seattle ในปี 2008
+1|Brooklyn Nets ย้ายมาจากรัฐใด|New Jersey,Ohio,Missouri,Virginia|เดิมคือ New Jersey Nets
+1|Memphis Grizzlies ย้ายมาจากเมืองใด|Vancouver,Seattle,Toronto,San Diego|ย้ายในปี 2001`);
+add("สนาม",`
+0|สนามเหย้าของ New York Knicks คือที่ใด|Madison Square Garden,Barclays Center,TD Garden,United Center|สนามดังกลางแมนแฮตตัน
+0|สนามเหย้าของ Los Angeles Lakers คือที่ใด|Crypto.com Arena,Intuit Dome,Chase Center,Footprint Center|เดิมชื่อ Staples Center
+1|สนามเหย้าของ Boston Celtics คือที่ใด|TD Garden,Madison Square Garden,Fiserv Forum,Kaseya Center|TD Garden ในบอสตัน
+1|สนามเหย้าของ Golden State Warriors คือที่ใด|Chase Center,Crypto.com Arena,Ball Arena,Moda Center|อยู่ในซานฟรานซิสโก
+1|สนามเหย้าของ Chicago Bulls คือที่ใด|United Center,TD Garden,Fiserv Forum,Target Center|มีรูปปั้น Jordan อยู่ที่นี่
+2|สนามเหย้าของ Milwaukee Bucks คือที่ใด|Fiserv Forum,Target Center,Ball Arena,Moda Center|เปิดใช้ในปี 2018
+2|สนาม Intuit Dome เป็นของทีมใด|Los Angeles Clippers,Los Angeles Lakers,Sacramento Kings,Phoenix Suns|Clippers ย้ายเข้าในปี 2024`);
+add("ไฟนอล",`
+0|ไฟนอลปี 2026 ใครเจอใคร|New York Knicks พบ San Antonio Spurs,New York Knicks พบ Oklahoma City Thunder,Cleveland Cavaliers พบ San Antonio Spurs,Boston Celtics พบ Denver Nuggets|Knicks ชนะ 4-1 คว้าแชมป์แรกตั้งแต่ปี 1973 และ Jalen Brunson ได้ Finals MVP
+0|ไฟนอลปี 2025 ใครเจอใคร|Oklahoma City Thunder พบ Indiana Pacers,Oklahoma City Thunder พบ New York Knicks,Minnesota Timberwolves พบ Indiana Pacers,Boston Celtics พบ Dallas Mavericks|Thunder ชนะ 4-3
+0|ไฟนอลปี 2024 ใครเจอใคร|Boston Celtics พบ Dallas Mavericks,Boston Celtics พบ Denver Nuggets,Miami Heat พบ Dallas Mavericks,New York Knicks พบ Minnesota Timberwolves|Celtics ชนะ 4-1
+1|ไฟนอลปี 2023 ใครเจอใคร|Denver Nuggets พบ Miami Heat,Denver Nuggets พบ Boston Celtics,Los Angeles Lakers พบ Miami Heat,Phoenix Suns พบ Milwaukee Bucks|Nuggets ชนะ 4-1
+1|ไฟนอลปี 2022 ใครเจอใคร|Golden State Warriors พบ Boston Celtics,Golden State Warriors พบ Miami Heat,Phoenix Suns พบ Boston Celtics,Memphis Grizzlies พบ Milwaukee Bucks|Warriors ชนะ 4-2
+1|ไฟนอลปี 2021 ใครเจอใคร|Milwaukee Bucks พบ Phoenix Suns,Milwaukee Bucks พบ Los Angeles Clippers,Atlanta Hawks พบ Phoenix Suns,Brooklyn Nets พบ Utah Jazz|Bucks ชนะ 4-2
+1|ไฟนอลปี 2020 ใครเจอใคร|Los Angeles Lakers พบ Miami Heat,Los Angeles Lakers พบ Boston Celtics,Los Angeles Clippers พบ Miami Heat,Denver Nuggets พบ Toronto Raptors|Lakers ชนะ 4-2
+2|ไฟนอลปี 2016 ใครเจอใคร|Cleveland Cavaliers พบ Golden State Warriors,Cleveland Cavaliers พบ Oklahoma City Thunder,Miami Heat พบ Golden State Warriors,Toronto Raptors พบ San Antonio Spurs|Cavaliers พลิกจากตาม 1-3 ชนะ 4-3`);
+add("ย้ายทีม",`
+0|ช่วงปิดฤดูกาล 2026 LeBron James ย้ายจากทีมใดไปทีมใด|Lakers → 76ers,Lakers → Warriors,Cavaliers → 76ers,Lakers → Cavaliers|LeBron เซ็นกับ 76ers ในฐานะฟรีเอเยนต์
+0|ปี 2026 Giannis Antetokounmpo ย้ายจากทีมใดไปทีมใด|Bucks → Heat,Bucks → Knicks,Bucks → Warriors,Bucks → Lakers|Bucks เทรด Giannis ไป Heat
+1|ปี 2026 Jaylen Brown ย้ายจากทีมใดไปทีมใด|Celtics → 76ers,Celtics → Heat,Celtics → Hawks,76ers → Celtics|เป็นดีลแลกกับ Paul George
+1|ปี 2026 Ja Morant ย้ายจากทีมใดไปทีมใด|Grizzlies → Trail Blazers,Grizzlies → Kings,Grizzlies → Heat,Grizzlies → Timberwolves|Grizzlies เทรด Morant ไป Portland
+1|ปี 2026 LaMelo Ball ย้ายจากทีมใดไปทีมใด|Hornets → Timberwolves,Hornets → Clippers,Hornets → Lakers,Hornets → Magic|Hornets เทรด LaMelo ไป Minnesota
+1|ปี 2025 Luka Doncic ถูกเทรดจากทีมใดไปทีมใด|Mavericks → Lakers,Mavericks → Clippers,Mavericks → Heat,Mavericks → Nets|หนึ่งในเทรดที่ช็อกวงการที่สุด
+2|ผู้เล่นคนใดย้ายจาก Heat ไป Bucks ในดีลของ Giannis|Tyler Herro,Bam Adebayo,Jimmy Butler,Duncan Robinson|Herro เป็นหนึ่งในผู้เล่นที่ Heat ส่งไปแลก`);
+add("เคยอยู่: ยุคนี้",`
+0|ใครเคยเล่นให้ Cavaliers, Heat และ Lakers ปัจจุบันอยู่ 76ers|LeBron James,Dwyane Wade,Kyrie Irving,Kevin Love|ปี 2026 LeBron ย้ายมาอยู่ 76ers
+1|ใครเคยเล่นให้ Spurs และ Clippers ปัจจุบันกลับมาอยู่ Raptors|Kawhi Leonard,DeMar DeRozan,Kyle Lowry,Danny Green|Kawhi กลับมา Toronto ในปี 2026
+2|ใครเคยเล่นให้ Pacers, Thunder, Clippers และ 76ers ปัจจุบันอยู่ Celtics|Paul George,Russell Westbrook,James Harden,Victor Oladipo|Celtics ได้ George จากดีล Jaylen Brown
+1|LeBron James เคยอยู่ทีมใดมาก่อน แต่ปัจจุบันไม่ได้อยู่แล้ว ข้อใดครบถ้วน|Cavaliers / Heat / Lakers,Cavaliers / Heat / Warriors,Cavaliers / Bulls / Lakers,Heat / Knicks / Lakers|ปัจจุบันเขาอยู่ 76ers
+2|Kevin Durant เล่นให้ทีมใดก่อนย้ายไป Rockets ในปี 2025|Phoenix Suns,Brooklyn Nets,Golden State Warriors,Oklahoma City Thunder|เส้นทางคือ Sonics/Thunder, Warriors, Nets, Suns แล้ว Rockets`);
+add("เคยอยู่: ยุคนี้",`
+0|ใครเคยเล่นให้ Thunder, Warriors, Nets, Suns, Rockets|Kevin Durant,James Harden,Russell Westbrook,Chris Paul|Kevin Durant เคยเล่นให้ Thunder, Warriors, Nets, Suns, Rockets
+0|ใครเคยเล่นให้ Thunder, Rockets, Nets, 76ers, Clippers|James Harden,Russell Westbrook,Kevin Durant,Ben Simmons|James Harden เคยเล่นให้ Thunder, Rockets, Nets, 76ers, Clippers
+0|ใครเคยเล่นให้ Thunder, Rockets, Wizards, Lakers|Russell Westbrook,James Harden,Carmelo Anthony,Dwight Howard|Russell Westbrook เคยเล่นให้ Thunder, Rockets, Wizards, Lakers
+0|ใครเคยเล่นให้ Cavaliers, Celtics, Nets, Mavericks|Kyrie Irving,LeBron James,Kevin Love,Rajon Rondo|Kyrie Irving เคยเล่นให้ Cavaliers, Celtics, Nets, Mavericks
+0|ใครเคยเล่นให้ Spurs, Raptors, Clippers|Kawhi Leonard,DeMar DeRozan,Danny Green,Kyle Lowry|Kawhi Leonard เคยเล่นให้ Spurs, Raptors, Clippers
+1|ใครเคยเล่นให้ Clippers, Rockets, Thunder, Suns|Chris Paul,Russell Westbrook,James Harden,Eric Gordon|Chris Paul เคยเล่นให้ Clippers, Rockets, Thunder, Suns
+1|ใครเคยเล่นให้ Bulls, Timberwolves, 76ers, Heat|Jimmy Butler,Derrick Rose,Zach LaVine,Tobias Harris|Jimmy Butler เคยเล่นให้ Bulls, Timberwolves, 76ers, Heat
+1|ใครเคยเล่นให้ Pacers, Thunder, Clippers|Paul George,Russell Westbrook,Kawhi Leonard,Domantas Sabonis|Paul George เคยเล่นให้ Pacers, Thunder, Clippers
+1|ใครเคยเล่นให้ Pelicans, Lakers, Mavericks|Anthony Davis,Brandon Ingram,Lonzo Ball,Luka Doncic|Anthony Davis เคยเล่นให้ Pelicans, Lakers, Mavericks
+1|ใครเคยเล่นให้ Raptors, Spurs, Bulls, Kings|DeMar DeRozan,Kawhi Leonard,Zach LaVine,Rudy Gay|DeMar DeRozan เคยเล่นให้ Raptors, Spurs, Bulls, Kings
+1|ใครเคยเล่นให้ Timberwolves, Cavaliers, Heat|Kevin Love,Andrew Wiggins,Kyrie Irving,Chris Bosh|Kevin Love เคยเล่นให้ Timberwolves, Cavaliers, Heat
+1|ใครเคยเล่นให้ Knicks, Mavericks, Wizards, Celtics|Kristaps Porzingis,Carmelo Anthony,Tim Hardaway Jr.,Al Horford|Kristaps Porzingis เคยเล่นให้ Knicks, Mavericks, Wizards, Celtics
+1|ใครเคยเล่นให้ Nuggets, Knicks, Thunder, Rockets, Lakers|Carmelo Anthony,Russell Westbrook,Dwight Howard,J.R. Smith|Carmelo Anthony เคยเล่นให้ Nuggets, Knicks, Thunder, Rockets, Lakers
+2|ใครเคยเล่นให้ Magic, Lakers, Rockets, Hawks, Hornets|Dwight Howard,Shaquille O’Neal,Trevor Ariza,Nick Young|Dwight Howard เคยเล่นให้ Magic, Lakers, Rockets, Hawks, Hornets
+2|ใครเคยเล่นให้ Bulls, Knicks, Pistons, Timberwolves|Derrick Rose,Joakim Noah,Jimmy Butler,Zach LaVine|Derrick Rose เคยเล่นให้ Bulls, Knicks, Pistons, Timberwolves
+2|ใครเคยเล่นให้ Thunder, Pacers, Kings|Domantas Sabonis,Paul George,Buddy Hield,Victor Oladipo|Domantas Sabonis เคยเล่นให้ Thunder, Pacers, Kings
+2|ใครเคยเล่นให้ Lakers, Pelicans, Bulls|Lonzo Ball,Brandon Ingram,Julius Randle,Josh Hart|Lonzo Ball เคยเล่นให้ Lakers, Pelicans, Bulls`);
+add("เคยอยู่: ตำนาน",`
+0|ใครเคยเล่นให้ Magic, Lakers, Heat, Suns, Cavaliers, Celtics|Shaquille O’Neal,LeBron James,Dwight Howard,Gary Payton|Shaquille O’Neal เคยเล่นให้ Magic, Lakers, Heat, Suns, Cavaliers, Celtics
+0|ใครเคยเล่นให้ Heat, Bulls, Cavaliers|Dwyane Wade,LeBron James,Chris Bosh,Scottie Pippen|Dwyane Wade เคยเล่นให้ Heat, Bulls, Cavaliers
+0|ใครเคยเล่นให้ SuperSonics, Bucks, Celtics, Heat|Ray Allen,Paul Pierce,Kevin Durant,Vin Baker|Ray Allen เคยเล่นให้ SuperSonics, Bucks, Celtics, Heat
+1|ใครเคยเล่นให้ Raptors, Nets, Magic, Suns, Mavericks|Vince Carter,Tracy McGrady,Jason Kidd,Grant Hill|Vince Carter เคยเล่นให้ Raptors, Nets, Magic, Suns, Mavericks
+1|ใครเคยเล่นให้ Timberwolves, Celtics, Nets|Kevin Garnett,Paul Pierce,Ray Allen,Kevin Love|Kevin Garnett เคยเล่นให้ Timberwolves, Celtics, Nets
+1|ใครเคยเล่นให้ Suns, Mavericks, Lakers|Steve Nash,Jason Kidd,Dirk Nowitzki,Derek Fisher|Steve Nash เคยเล่นให้ Suns, Mavericks, Lakers
+1|ใครเคยเล่นให้ Raptors, Magic, Rockets, Spurs|Tracy McGrady,Vince Carter,Grant Hill,Kyle Lowry|Tracy McGrady เคยเล่นให้ Raptors, Magic, Rockets, Spurs
+1|ใครเคยเล่นให้ 76ers, Nuggets, Pistons, Grizzlies|Allen Iverson,Chris Webber,Carmelo Anthony,Chauncey Billups|Allen Iverson เคยเล่นให้ 76ers, Nuggets, Pistons, Grizzlies
+2|ใครเคยเล่นให้ Nets, Suns, Mavericks, Knicks|Jason Kidd,Stephon Marbury,Steve Nash,Vince Carter|Jason Kidd เคยเล่นให้ Nets, Suns, Mavericks, Knicks
+2|ใครเคยเล่นให้ Celtics, Nets, Wizards, Clippers|Paul Pierce,Kevin Garnett,Ray Allen,Sam Cassell|Paul Pierce เคยเล่นให้ Celtics, Nets, Wizards, Clippers
+2|ใครเคยเล่นให้ Grizzlies, Lakers, Bulls, Spurs, Bucks|Pau Gasol,Marc Gasol,Shane Battier,Carlos Boozer|Pau Gasol เคยเล่นให้ Grizzlies, Lakers, Bulls, Spurs, Bucks
+0|ใครเคยเล่นให้ Raptors, Heat|Chris Bosh,Dwyane Wade,Vince Carter,DeMar DeRozan|Chris Bosh เคยเล่นให้ Raptors, Heat
+0|ใครเคยเล่นให้ Clippers, Pistons, Nets, Celtics|Blake Griffin,DeAndre Jordan,Chris Paul,Andre Drummond|Blake Griffin เคยเล่นให้ Clippers, Pistons, Nets, Celtics
+0|ใครเคยเล่นให้ Trail Blazers, Spurs, Nets|LaMarcus Aldridge,Damian Lillard,Tim Duncan,Brook Lopez|LaMarcus Aldridge เคยเล่นให้ Trail Blazers, Spurs, Nets
+0|ใครเคยเล่นให้ 76ers, Nuggets, Warriors, Heat|Andre Iguodala,Allen Iverson,Stephen Curry,Klay Thompson|Andre Iguodala เคยเล่นให้ 76ers, Nuggets, Warriors, Heat
+1|ใครเคยเล่นให้ Suns, Knicks, Mavericks, Heat|Amar’e Stoudemire,Steve Nash,Shawn Marion,Tyson Chandler|Amar’e Stoudemire เคยเล่นให้ Suns, Knicks, Mavericks, Heat
+1|ใครเคยเล่นให้ Celtics, Mavericks, Kings, Bulls, Lakers|Rajon Rondo,Paul Pierce,Derrick Rose,Kyrie Irving|Rajon Rondo เคยเล่นให้ Celtics, Mavericks, Kings, Bulls, Lakers
+1|ใครเคยเล่นให้ Kings, Pelicans, Warriors, Rockets|DeMarcus Cousins,Anthony Davis,Chris Paul,Buddy Hield|DeMarcus Cousins เคยเล่นให้ Kings, Pelicans, Warriors, Rockets
+1|ใครเคยเล่นให้ Hawks, Celtics, 76ers, Thunder|Al Horford,Jeff Teague,Kendrick Perkins,Josh Smith|Al Horford เคยเล่นให้ Hawks, Celtics, 76ers, Thunder
+1|ใครเคยเล่นให้ Jazz, Nets, Mavericks, Cavaliers|Deron Williams,Joe Johnson,Carlos Boozer,Devin Harris|Deron Williams เคยเล่นให้ Jazz, Nets, Mavericks, Cavaliers
+1|ใครเคยเล่นให้ Celtics, Suns, Hawks, Nets, Heat|Joe Johnson,Ray Allen,Josh Smith,Goran Dragic|Joe Johnson เคยเล่นให้ Celtics, Suns, Hawks, Nets, Heat
+1|ใครเคยเล่นให้ Grizzlies, Raptors, Lakers|Marc Gasol,Pau Gasol,Kyle Lowry,Rudy Gay|Marc Gasol เคยเล่นให้ Grizzlies, Raptors, Lakers
+1|ใครเคยเล่นให้ Kings, Suns, Celtics, Cavaliers, Lakers|Isaiah Thomas,Kyrie Irving,Rajon Rondo,Eric Bledsoe|Isaiah Thomas เคยเล่นให้ Kings, Suns, Celtics, Cavaliers, Lakers
+2|ใครเคยเล่นให้ Warriors, Wizards, Magic, Grizzlies|Gilbert Arenas,Baron Davis,Jason Richardson,Antawn Jamison|Gilbert Arenas เคยเล่นให้ Warriors, Wizards, Magic, Grizzlies
+2|ใครเคยเล่นให้ Hornets, Warriors, Clippers, Cavaliers, Knicks|Baron Davis,Stephon Marbury,Chris Paul,Monta Ellis|Baron Davis เคยเล่นให้ Hornets, Warriors, Clippers, Cavaliers, Knicks
+2|ใครเคยเล่นให้ Timberwolves, Nets, Suns, Knicks, Celtics|Stephon Marbury,Jason Kidd,Kevin Garnett,Kenyon Martin|Stephon Marbury เคยเล่นให้ Timberwolves, Nets, Suns, Knicks, Celtics
+2|ใครเคยเล่นให้ Cavaliers, Jazz, Bulls, Lakers|Carlos Boozer,Deron Williams,Joakim Noah,Luol Deng|Carlos Boozer เคยเล่นให้ Cavaliers, Jazz, Bulls, Lakers
+2|ใครเคยเล่นให้ Bulls, Pacers, Kings, Rockets, Lakers|Metta World Peace,Brad Miller,Trevor Ariza,Jermaine O’Neal|Metta World Peace เคยเล่นให้ Bulls, Pacers, Kings, Rockets, Lakers
+2|ใครเคยเล่นให้ Clippers, Heat, Lakers, Mavericks|Lamar Odom,Al Harrington,Pau Gasol,Shawn Marion|Lamar Odom เคยเล่นให้ Clippers, Heat, Lakers, Mavericks
+2|ใครเคยเล่นให้ Trail Blazers, Knicks, Clippers, Grizzlies, Kings|Zach Randolph,Jamal Crawford,Rudy Gay,Darius Miles|Zach Randolph เคยเล่นให้ Trail Blazers, Knicks, Clippers, Grizzlies, Kings
+2|ใครเคยเล่นให้ Raptors, Nuggets, Pistons, Knicks, Clippers|Chauncey Billups,Carmelo Anthony,Ben Wallace,Richard Hamilton|Chauncey Billups เคยเล่นให้ Raptors, Nuggets, Pistons, Knicks, Clippers`);
+add("",`
+0|ทีมใดคว้าแชมป์ NBA ปี 2008|Boston Celtics,Los Angeles Lakers,San Antonio Spurs,Detroit Pistons|Celtics ชนะ Lakers 4-2
+0|ทีมใดคว้าแชมป์ NBA ปี 2017|Golden State Warriors,Cleveland Cavaliers,Houston Rockets,San Antonio Spurs|Warriors ชนะ Cavaliers 4-1
+1|ใครได้ MVP ฤดูกาลปกติแบบเอกฉันท์ในปี 2016|Stephen Curry,LeBron James,Kevin Durant,Kawhi Leonard|Curry เป็นคนแรกที่ได้คะแนนโหวตอันดับหนึ่งครบทุกเสียง
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2023|Victor Wembanyama,Brandon Miller,Scoot Henderson,Chet Holmgren|Spurs เลือก Wembanyama
+1|ทีมใดคว้าแชมป์ NBA ปี 2004|Detroit Pistons,Los Angeles Lakers,San Antonio Spurs,New Jersey Nets|Pistons ชนะ Lakers 4-1
+2|ใครได้ Finals MVP ปี 2015|Andre Iguodala,Stephen Curry,LeBron James,Klay Thompson|Iguodala ได้จากผลงานทั้งเกมรับและเกมรุก
+2|ใครได้ MVP ฤดูกาลปกติปี 2011|Derrick Rose,LeBron James,Kobe Bryant,Dwight Howard|Rose เป็น MVP อายุน้อยที่สุด`);
+const R={"ง่าย":0,"ปานกลาง":1,"ยาก":2};
+Q.sort((x,y)=>R[x[0]]-R[y[0]]);
+const $=id=>document.getElementById(id);
+let i=0,s=0,k=0;
+const ALL=[...Q];
+function start(list,n){
+  const t=[...list].sort(()=>Math.random()-.5).slice(0,n).sort((x,y)=>R[x[0]]-R[y[0]]);
+  Q.length=0;Q.push(...t);i=0;s=0;k=0;$("opts").className="";show();
+}
+function menu(){
+  $("score").textContent=0;$("fill").style.width=0;
+  $("meta").textContent="";$("why").textContent="";$("next").hidden=true;
+  $("q").textContent="เลือกหมวดแล้วลงสนามกัน";
+  const by=c=>ALL.filter(x=>x[4]===c),nick=x=>x[1].startsWith("ฉายา");
+  $("opts").className="grid";
+  $("opts").replaceChildren(...[["🏀 สุ่มรวมทุกหมวด",ALL,20],["🏆 ตำนานและแชมป์",ALL.filter(x=>!x[4]&&!nick(x))],["😎 ฉายา",ALL.filter(nick)],["📏 กฎ",by("กฎ")],["🔥 ท่าไม้ตาย",by("ท่าไม้ตาย")],["🔁 ชื่อทีมเดิม",by("ชื่อทีมเดิม")],["🏟️ สนาม",by("สนาม")],["🥇 คู่ชิงไฟนอล",by("ไฟนอล")],["✈️ ใครย้ายทีม",by("ย้ายทีม")],["🧳 เคยอยู่ทีม ดาวยุคนี้",by("เคยอยู่: ยุคนี้"),by("เคยอยู่: ยุคนี้").length],["👑 เคยอยู่ทีม ยุค 2000+",by("เคยอยู่: ตำนาน"),by("เคยอยู่: ตำนาน").length],["💪 มาราธอน",ALL]].map(([t,l,n])=>{
+    const c=n||(l===ALL?ALL.length:Math.min(10,l.length));
+    const b=document.createElement("button");b.className="menu";b.textContent=`${t}\n${c} ข้อ`;b.onclick=()=>start(l,c);return b;}),btn("🤼 จัดทีมแข่งกับเพื่อน (2 คน)",draft));
+}
+function show(){
+  const [lv,q,a]=Q[i];
+  $("score").textContent=s;
+  $("fill").style.width=100*i/Q.length+"%";
+  $("meta").textContent=`ข้อ ${i+1} จาก ${Q.length} ระดับ${lv}`;
+  $("q").textContent=q;$("why").textContent="";$("next").hidden=true;
+  $("opts").replaceChildren(...a.map(t=>[Math.random(),t]).sort((x,y)=>x[0]-y[0]).map(([,t])=>{
+    const b=document.createElement("button");b.textContent=t;b.onclick=()=>pick(b);return b;}));
+}
+function pick(b){
+  const right=Q[i][2][0],good=b.textContent===right;
+  for(const o of $("opts").children){o.disabled=true;if(o.textContent===right){o.className="ok";o.textContent+=" ✓"}}
+  k=good?k+1:0;
+  if(good)s++;else{b.className="no";b.textContent+=" ✗"}
+  $("fill").style.width=100*(i+1)/Q.length+"%";
+  $("score").textContent=s;
+  $("why").textContent=(good?"ถูกต้อง! ":"ยังไม่ถูก ")+Q[i][3]+(k>=3?` 🔥 ถูกติดกัน ${k} ข้อ`:"");
+  $("next").textContent=i<Q.length-1?"ข้อต่อไป":"ดูคะแนน";$("next").hidden=false;
+}
+const POS=["PG","SG","SF","PF","C"];
+const P=`LeBron James,SF PF PG,99;Stephen Curry,PG,96;Kobe Bryant,SG,96;Shaquille O’Neal,C,96;Tim Duncan,PF C,95;Kevin Durant,SF PF,95;Nikola Jokic,C,95;Giannis Antetokounmpo,PF C,94;Dirk Nowitzki,PF,91;Kevin Garnett,PF C,91;Dwyane Wade,SG,91;Luka Doncic,PG SG,93;Kawhi Leonard,SF,90;James Harden,SG PG,90;Allen Iverson,SG PG,88;Chris Paul,PG,89;Shai Gilgeous-Alexander,PG SG,94;Joel Embiid,C,90;Anthony Davis,PF C,89;Damian Lillard,PG,87;Kyrie Irving,PG SG,87;Victor Wembanyama,C PF,92;Jayson Tatum,SF PF,89;Anthony Edwards,SG,89;Steve Nash,PG,89;Jimmy Butler,SF SG,89;Paul George,SF SG,88;Devin Booker,SG PG,89;Yao Ming,C,87;Jalen Brunson,PG,90`.split(";").map(r=>{const [n,p,v]=r.split(",");return{n,p:p.split(" "),v:+v}});
+function btn(t,f){const b=document.createElement("button");b.className="pk";b.textContent=t;b.onclick=f;return b}
+function draft(){
+  const teams=[{},{}],used=new Set();let turn=0;
+  $("opts").className="";$("next").hidden=true;
+  const list=t=>POS.map(x=>`${x}: ${teams[t][x]?teams[t][x].n:"ว่าง"}`).join("\n");
+  function offer(){
+    const t=turn%2;
+    $("score").textContent=Math.floor(turn/2)+1;$("fill").style.width=turn*10+"%";
+    $("meta").textContent=`ตาของผู้เล่น ${t+1}`;$("q").textContent="เลือก 1 คนจาก 5 ชื่อ";
+    $("why").textContent=list(t);
+    const five=P.filter(x=>!used.has(x.n)).sort(()=>Math.random()-.5).slice(0,5);
+    $("opts").replaceChildren(...five.map(x=>btn(`${x.n} (${x.p.join("/")})`,()=>place(x))));
+  }
+  function place(x){
+    const t=turn%2;$("q").textContent=`${x.n} จะเล่นตำแหน่งไหน`;
+    $("opts").replaceChildren(...POS.filter(s=>!teams[t][s]).map(s=>btn(x.p.includes(s)?`${s} ✓ ตรงตำแหน่ง`:`${s} ผิดตำแหน่ง -8`,()=>{
+      teams[t][s]={n:x.n,v:x.v-(x.p.includes(s)?0:8)};used.add(x.n);
+      ++turn<10?offer():end();
+    })));
+  }
+  function end(){
+    const [a,b]=teams.map(t=>POS.reduce((n,x)=>n+t[x].v,0));
+    $("fill").style.width="100%";$("meta").textContent=`ผู้เล่น 1 ได้ ${a} แต้ม ผู้เล่น 2 ได้ ${b} แต้ม`;
+    $("q").textContent=a===b?"🤝 เสมอกัน":`🏆 ผู้เล่น ${a>b?1:2} ชนะ`;
+    $("why").textContent=`ทีม 1\n${list(0)}\n\nทีม 2\n${list(1)}`;
+    $("opts").replaceChildren(btn("ดราฟต์ใหม่",draft),btn("กลับหน้าหลัก",menu));
+  }
+  offer();
+}
+$("next").onclick=()=>{
+  if(i>=Q.length)return menu();
+  if(++i<Q.length)return show();
+  $("meta").textContent="จบเกม";
+  $("q").textContent=`คุณได้ ${s} จาก ${Q.length} คะแนน`;
+  $("opts").replaceChildren();
+  $("why").textContent=s>=Q.length*.85?"ระดับเซียน NBA":s>=Q.length*.5?"แฟนบาสตัวจริง":"ลองอีกรอบ คะแนนขึ้นได้แน่";
+  $("next").textContent="เล่นอีกครั้ง";
+};
+menu();
+</script>
+</body>
+</html>
