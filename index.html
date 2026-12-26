@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ควิส NBA จากง่ายไปยาก</title>
-<meta name="claude:search" content="ควิสบาสเกตบอล NBA ภาษาไทยแบบปรนัย เลือกหมวดได้ เช่น ฉายา กฎ ท่าไม้ตาย ชื่อทีมเดิม สนาม คู่ชิงไฟนอล และการย้ายทีม ตอบแล้วเฉลยทันที หน้าตาแบบป้ายคะแนนบนพื้นสนาม. NBA trivia quiz in Thai.">
+<title>ควิส NBA และพรีเมียร์ลีก</title>
+<meta name="claude:search" content="ควิสบาสเกตบอล NBA ภาษาไทยแบบปรนัย เลือกหมวดได้ เช่น ฉายา กฎ ท่าไม้ตาย ชื่อทีมเดิม สนาม คู่ชิงไฟนอล การย้ายทีม ดราฟต์ MVP เบอร์เสื้อ และสถิติ ตอบแล้วเฉลยทันที หน้าตาแบบป้ายคะแนนบนพื้นสนาม. มีหมวดฟุตบอลพรีเมียร์ลีกด้วย NBA and Premier League trivia quiz in Thai.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3e3c8;--card:#fffdf8;--ink:#17203a;--line:#d9c39b;--hot:#d9541a;--ok:#177a45;--no:#b3261e;--board:#17203a;--led:#ffc43d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -33,17 +33,22 @@ button:disabled{cursor:default}
 #why:not(:empty){background:var(--card);padding:.8rem 1rem;border-radius:14px}
 #next{text-align:center;background:var(--board);color:#fff;border-color:var(--board)}
 #next[hidden]{display:none}
+.menu:nth-child(22),.menu:nth-child(25){grid-column:1/-1}
+#opts .slot,#opts.grid .slot{text-align:left;background:var(--card);color:var(--ink);margin:.4rem 0}
+#opts .slot.now{border-color:var(--hot);border-width:3px}
+#opts .slot.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+#opts .slot.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 20%,var(--card))}
+#opts .chip{display:inline-block;width:auto;margin:.35rem .4rem .35rem 0;padding:.6rem .9rem}
 @keyframes pop{50%{transform:scale(1.04)}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #why{white-space:pre-line}
 #opts.grid .pk{grid-column:1/-1;text-align:center;background:var(--board);color:var(--led)}
-.menu:nth-child(12){grid-column:1/-1}
 </style>
 </head>
 <body>
 <main>
-<header><span>ควิส NBA</span><span id="score" aria-label="คะแนน">0</span></header>
+<header><span>ควิสกีฬา</span><span id="score" aria-label="คะแนน">0</span></header>
 <div id="bar"><i id="fill"></i></div>
 <p id="meta"></p>
 <h1 id="q"></h1>
@@ -195,29 +200,662 @@ add("เคยอยู่: ตำนาน",`
 add("",`
 0|ทีมใดคว้าแชมป์ NBA ปี 2008|Boston Celtics,Los Angeles Lakers,San Antonio Spurs,Detroit Pistons|Celtics ชนะ Lakers 4-2
 0|ทีมใดคว้าแชมป์ NBA ปี 2017|Golden State Warriors,Cleveland Cavaliers,Houston Rockets,San Antonio Spurs|Warriors ชนะ Cavaliers 4-1
+1|ทีมใดคว้าแชมป์ NBA ปี 2004|Detroit Pistons,Los Angeles Lakers,San Antonio Spurs,New Jersey Nets|Pistons ชนะ Lakers 4-1`);
+add("MVP",`
+0|ใครได้ MVP ฤดูกาลปกติ 2025-26|Shai Gilgeous-Alexander,Nikola Jokic,Victor Wembanyama,Luka Doncic|SGA ได้ MVP สองปีติด
+0|ใครได้ MVP ฤดูกาลปกติ 2024-25|Shai Gilgeous-Alexander,Nikola Jokic,Giannis Antetokounmpo,Jayson Tatum|เป็น MVP สมัยแรกของ SGA
+1|ใครได้ MVP ฤดูกาลปกติ 2023-24|Nikola Jokic,Shai Gilgeous-Alexander,Luka Doncic,Joel Embiid|เป็น MVP สมัยที่ 3 ของ Jokic
+1|ใครได้ MVP ฤดูกาลปกติ 2022-23|Joel Embiid,Nikola Jokic,Giannis Antetokounmpo,Jayson Tatum|Embiid ได้ MVP สมัยแรก
+1|ใครได้ MVP ฤดูกาลปกติ 2017-18|James Harden,LeBron James,Anthony Davis,Russell Westbrook|Harden ได้ขณะเล่นให้ Rockets
+1|ใครได้ MVP ฤดูกาลปกติ 2016-17|Russell Westbrook,James Harden,Kawhi Leonard,LeBron James|ปีนั้น Westbrook เฉลี่ยทริปเปิลดับเบิล
+1|ใครได้ MVP ฤดูกาลปกติ 2013-14|Kevin Durant,LeBron James,Blake Griffin,Joakim Noah|Durant ได้ขณะเล่นให้ Thunder
+2|ใครได้ MVP ฤดูกาลปกติ 2010-11|Derrick Rose,LeBron James,Kobe Bryant,Dwight Howard|Rose เป็น MVP อายุน้อยที่สุด
+1|ใครได้ MVP ฤดูกาลปกติ 2007-08|Kobe Bryant,Chris Paul,Kevin Garnett,LeBron James|เป็น MVP ฤดูกาลปกติครั้งเดียวของ Kobe
+2|ใครได้ MVP ฤดูกาลปกติ 2006-07|Dirk Nowitzki,Steve Nash,Kobe Bryant,Tim Duncan|Dirk เป็นผู้เล่นยุโรปคนแรกที่ได้ MVP
+2|ใครได้ MVP ฤดูกาลปกติ 2004-05|Steve Nash,Shaquille O’Neal,Dirk Nowitzki,Tim Duncan|Nash ได้สองปีติด
+2|ใครได้ MVP ฤดูกาลปกติ 2003-04|Kevin Garnett,Tim Duncan,Jermaine O’Neal,Peja Stojakovic|Garnett ได้ขณะเล่นให้ Timberwolves
 1|ใครได้ MVP ฤดูกาลปกติแบบเอกฉันท์ในปี 2016|Stephen Curry,LeBron James,Kevin Durant,Kawhi Leonard|Curry เป็นคนแรกที่ได้คะแนนโหวตอันดับหนึ่งครบทุกเสียง
-1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2023|Victor Wembanyama,Brandon Miller,Scoot Henderson,Chet Holmgren|Spurs เลือก Wembanyama
-1|ทีมใดคว้าแชมป์ NBA ปี 2004|Detroit Pistons,Los Angeles Lakers,San Antonio Spurs,New Jersey Nets|Pistons ชนะ Lakers 4-1
+2|ใครได้ MVP ฤดูกาลปกติมากครั้งที่สุด|Kareem Abdul-Jabbar,Michael Jordan,LeBron James,Bill Russell|Kareem ได้ 6 สมัย`);
+add("Finals MVP",`
+0|ใครได้ Finals MVP ปี 2026|Jalen Brunson,Victor Wembanyama,Karl-Anthony Towns,OG Anunoby|Brunson พา Knicks คว้าแชมป์
+0|ใครได้ Finals MVP ปี 2025|Shai Gilgeous-Alexander,Jalen Williams,Tyrese Haliburton,Pascal Siakam|SGA ได้ทั้ง MVP และ Finals MVP
+1|ใครได้ Finals MVP ปี 2024|Jaylen Brown,Jayson Tatum,Luka Doncic,Jrue Holiday|Brown พา Celtics ชนะ Mavericks
+0|ใครได้ Finals MVP ปี 2023|Nikola Jokic,Jamal Murray,Jimmy Butler,Aaron Gordon|Jokic พา Nuggets คว้าแชมป์
+1|ใครได้ Finals MVP ปี 2022|Stephen Curry,Jayson Tatum,Klay Thompson,Andrew Wiggins|เป็น Finals MVP สมัยแรกของ Curry
+1|ใครได้ Finals MVP ปี 2021|Giannis Antetokounmpo,Khris Middleton,Devin Booker,Chris Paul|Giannis ทำ 50 แต้มในเกมปิดซีรีส์
 2|ใครได้ Finals MVP ปี 2015|Andre Iguodala,Stephen Curry,LeBron James,Klay Thompson|Iguodala ได้จากผลงานทั้งเกมรับและเกมรุก
-2|ใครได้ MVP ฤดูกาลปกติปี 2011|Derrick Rose,LeBron James,Kobe Bryant,Dwight Howard|Rose เป็น MVP อายุน้อยที่สุด`);
-const R={"ง่าย":0,"ปานกลาง":1,"ยาก":2};
-Q.sort((x,y)=>R[x[0]]-R[y[0]]);
+2|ใครได้ Finals MVP ปี 2014|Kawhi Leonard,Tim Duncan,Tony Parker,LeBron James|Kawhi พา Spurs ชนะ Heat
+1|ใครได้ Finals MVP ปี 2011|Dirk Nowitzki,Jason Terry,Dwyane Wade,LeBron James|Mavericks ชนะ Heat
+2|ใครได้ Finals MVP ปี 2007|Tony Parker,Tim Duncan,Manu Ginobili,LeBron James|Parker เป็นผู้เล่นยุโรปคนแรกที่ได้ Finals MVP`);
+add("ดราฟต์",`
+0|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2026|AJ Dybantsa,Darryn Peterson,Cameron Boozer,Caleb Wilson|Wizards เลือก Dybantsa
+0|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2025|Cooper Flagg,Dylan Harper,VJ Edgecombe,Kon Knueppel|Mavericks เลือก Flagg
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2024|Zaccharie Risacher,Alex Sarr,Reed Sheppard,Stephon Castle|Hawks เลือก Risacher
+0|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2023|Victor Wembanyama,Brandon Miller,Scoot Henderson,Chet Holmgren|Spurs เลือก Wembanyama
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2022|Paolo Banchero,Chet Holmgren,Jabari Smith Jr.,Jaden Ivey|Magic เลือก Banchero
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2021|Cade Cunningham,Jalen Green,Evan Mobley,Scottie Barnes|Pistons เลือก Cunningham
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2020|Anthony Edwards,James Wiseman,LaMelo Ball,Tyrese Haliburton|Timberwolves เลือก Edwards
+0|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2019|Zion Williamson,Ja Morant,RJ Barrett,Darius Garland|Pelicans เลือก Zion
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2013|Anthony Bennett,Victor Oladipo,Otto Porter,Giannis Antetokounmpo|Cavaliers เลือก Bennett
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 1997|Tim Duncan,Keith Van Horn,Chauncey Billups,Tracy McGrady|Spurs เลือก Duncan
+1|Michael Jordan ถูกดราฟต์เป็นอันดับที่เท่าไร|3,1,2,5|Bulls เลือกเขาในปี 1984
+1|Stephen Curry ถูกดราฟต์เป็นอันดับที่เท่าไร|7,1,4,11|Warriors เลือกเขาในปี 2009
+2|Giannis Antetokounmpo ถูกดราฟต์เป็นอันดับที่เท่าไร|15,5,27,41|Bucks เลือกเขาในปี 2013
+2|Nikola Jokic ถูกดราฟต์เป็นอันดับที่เท่าไร|41,11,27,57|Nuggets ได้เขาในรอบสองปี 2014
+2|ทีมใดเลือก Kobe Bryant ในดราฟต์ปี 1996 ก่อนเทรดให้ Lakers|Charlotte Hornets,New Jersey Nets,Philadelphia 76ers,Vancouver Grizzlies|Kobe ถูกเลือกเป็นอันดับ 13
+2|ใครถูกเลือกเป็นอันดับสุดท้าย (60) ในดราฟต์ปี 2011|Isaiah Thomas,Jimmy Butler,Chandler Parsons,Kawhi Leonard|Kings เลือก Thomas เป็นคนสุดท้าย`);
+add("เบอร์เสื้อ",`
+0|Michael Jordan โด่งดังกับเสื้อเบอร์ใด|23,33,32,24|เขาเคยใส่เบอร์ 45 ช่วงสั้น ๆ ด้วย
+0|Stephen Curry ใส่เสื้อเบอร์ใด|30,11,3,35|เบอร์ 30 เบอร์เดียวกับพ่อของเขา
+1|Larry Bird ใส่เสื้อเบอร์ใด|33,32,34,44|Celtics รีไทร์เบอร์ 33 ให้เขา
+1|Magic Johnson ใส่เสื้อเบอร์ใด|32,33,23,42|Lakers รีไทร์เบอร์ 32 ให้เขา
+1|Tim Duncan ใส่เสื้อเบอร์ใด|21,20,50,12|Spurs รีไทร์เบอร์ 21 ให้เขา
+2|NBA รีไทร์เสื้อเบอร์ใดทั้งลีกเพื่อเป็นเกียรติแก่ Bill Russell|6,23,24,33|ประกาศในปี 2022`);
+add("สถิติ",`
+0|ใครทำ 100 แต้มในเกมเดียว|Wilt Chamberlain,Kobe Bryant,Michael Jordan,Elgin Baylor|เกิดขึ้นในปี 1962
+1|ใครทำแอสซิสต์รวมสูงสุดตลอดกาล|John Stockton,Chris Paul,Jason Kidd,Magic Johnson|Stockton ทำ 15,806 แอสซิสต์
+1|ใครมีแหวนแชมป์ในฐานะผู้เล่นมากที่สุด|Bill Russell,Michael Jordan,Kareem Abdul-Jabbar,Robert Horry|Russell ได้ 11 วง
+1|ใครทำทริปเปิลดับเบิลในฤดูกาลปกติมากที่สุดตลอดกาล|Russell Westbrook,Oscar Robertson,Nikola Jokic,Magic Johnson|Westbrook แซง Oscar Robertson ในปี 2021
+2|ใครทำรีบาวด์รวมสูงสุดตลอดกาล|Wilt Chamberlain,Bill Russell,Moses Malone,Kareem Abdul-Jabbar|Chamberlain ทำ 23,924 รีบาวด์`);
+add("ทายทีม",`
+0|LeBron James · Kyrie Irving · Kevin Love เคยเล่นด้วยกันที่ทีมใด|Cavaliers,Heat,Lakers,Celtics|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Cavaliers
+0|LeBron James · Dwyane Wade · Chris Bosh เคยเล่นด้วยกันที่ทีมใด|Heat,Cavaliers,Lakers,Raptors|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Heat
+1|LeBron James · Anthony Davis · Rajon Rondo · Dwight Howard เคยเล่นด้วยกันที่ทีมใด|Lakers,Cavaliers,Pelicans,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+0|LeBron James · Luka Doncic · Austin Reaves เคยเล่นด้วยกันที่ทีมใด|Lakers,Mavericks,Cavaliers,76ers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+1|LeBron James · Joel Embiid · Tyrese Maxey เคยเล่นด้วยกันที่ทีมใด|76ers,Lakers,Cavaliers,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ 76ers
+0|Stephen Curry · Klay Thompson · Draymond Green · Kevin Durant เคยเล่นด้วยกันที่ทีมใด|Warriors,Thunder,Nets,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+1|Stephen Curry · Andrew Wiggins · Jordan Poole · Kevon Looney เคยเล่นด้วยกันที่ทีมใด|Warriors,Timberwolves,Wizards,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+0|Michael Jordan · Scottie Pippen · Dennis Rodman เคยเล่นด้วยกันที่ทีมใด|Bulls,Pistons,Spurs,Wizards|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bulls
+0|Kobe Bryant · Shaquille O’Neal · Derek Fisher เคยเล่นด้วยกันที่ทีมใด|Lakers,Magic,Heat,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+1|Kobe Bryant · Pau Gasol · Lamar Odom · Andrew Bynum เคยเล่นด้วยกันที่ทีมใด|Lakers,Grizzlies,Clippers,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+1|Shaquille O’Neal · Dwyane Wade · Gary Payton · Alonzo Mourning เคยเล่นด้วยกันที่ทีมใด|Heat,Lakers,Celtics,Magic|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Heat
+2|Shaquille O’Neal · Penny Hardaway · Horace Grant เคยเล่นด้วยกันที่ทีมใด|Magic,Lakers,Bulls,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Magic
+0|Tim Duncan · Tony Parker · Manu Ginobili เคยเล่นด้วยกันที่ทีมใด|Spurs,Mavericks,Rockets,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Spurs
+2|Tim Duncan · David Robinson · Avery Johnson เคยเล่นด้วยกันที่ทีมใด|Spurs,Warriors,Nuggets,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Spurs
+0|Paul Pierce · Kevin Garnett · Ray Allen · Rajon Rondo เคยเล่นด้วยกันที่ทีมใด|Celtics,Nets,Heat,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Celtics
+1|Jayson Tatum · Jaylen Brown · Kristaps Porzingis · Jrue Holiday เคยเล่นด้วยกันที่ทีมใด|Celtics,Bucks,Mavericks,Knicks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Celtics
+0|Kevin Durant · Russell Westbrook · James Harden · Serge Ibaka เคยเล่นด้วยกันที่ทีมใด|Thunder,Rockets,Nets,Clippers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Thunder
+1|Russell Westbrook · Paul George · Carmelo Anthony เคยเล่นด้วยกันที่ทีมใด|Thunder,Clippers,Knicks,Rockets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Thunder
+0|Shai Gilgeous-Alexander · Jalen Williams · Chet Holmgren เคยเล่นด้วยกันที่ทีมใด|Thunder,Clippers,Spurs,Magic|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Thunder
+0|Kevin Durant · Kyrie Irving · James Harden เคยเล่นด้วยกันที่ทีมใด|Nets,Warriors,Rockets,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nets
+1|Kevin Durant · Devin Booker · Bradley Beal เคยเล่นด้วยกันที่ทีมใด|Suns,Wizards,Rockets,Nets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Suns
+1|Chris Paul · Devin Booker · Deandre Ayton เคยเล่นด้วยกันที่ทีมใด|Suns,Clippers,Trail Blazers,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Suns
+1|Steve Nash · Amar’e Stoudemire · Shawn Marion เคยเล่นด้วยกันที่ทีมใด|Suns,Mavericks,Knicks,Lakers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Suns
+1|James Harden · Chris Paul · Clint Capela เคยเล่นด้วยกันที่ทีมใด|Rockets,Clippers,Hawks,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+2|Yao Ming · Tracy McGrady · Shane Battier เคยเล่นด้วยกันที่ทีมใด|Rockets,Magic,Grizzlies,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+1|Dirk Nowitzki · Steve Nash · Michael Finley เคยเล่นด้วยกันที่ทีมใด|Mavericks,Suns,Spurs,Kings|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Mavericks
+1|Dirk Nowitzki · Jason Kidd · Jason Terry · Tyson Chandler เคยเล่นด้วยกันที่ทีมใด|Mavericks,Nets,Knicks,Hawks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Mavericks
+1|Luka Doncic · Kyrie Irving · P.J. Washington เคยเล่นด้วยกันที่ทีมใด|Mavericks,Lakers,Hornets,Celtics|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Mavericks
+2|Allen Iverson · Carmelo Anthony · Marcus Camby เคยเล่นด้วยกันที่ทีมใด|Nuggets,76ers,Knicks,Pistons|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nuggets
+0|Nikola Jokic · Jamal Murray · Aaron Gordon เคยเล่นด้วยกันที่ทีมใด|Nuggets,Magic,Jazz,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nuggets
+0|Giannis Antetokounmpo · Khris Middleton · Jrue Holiday เคยเล่นด้วยกันที่ทีมใด|Bucks,Celtics,Pelicans,76ers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bucks
+1|Giannis Antetokounmpo · Damian Lillard · Brook Lopez เคยเล่นด้วยกันที่ทีมใด|Bucks,Trail Blazers,Nets,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bucks
+0|Kawhi Leonard · Kyle Lowry · Pascal Siakam เคยเล่นด้วยกันที่ทีมใด|Raptors,Spurs,Pacers,Clippers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Raptors
+2|Vince Carter · Tracy McGrady · Antonio Davis เคยเล่นด้วยกันที่ทีมใด|Raptors,Magic,Nets,Rockets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Raptors
+1|Kawhi Leonard · Paul George · James Harden เคยเล่นด้วยกันที่ทีมใด|Clippers,Pacers,Rockets,Spurs|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Clippers
+0|Chris Paul · Blake Griffin · DeAndre Jordan เคยเล่นด้วยกันที่ทีมใด|Clippers,Pistons,Hornets,Nets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Clippers
+1|Derrick Rose · Joakim Noah · Jimmy Butler เคยเล่นด้วยกันที่ทีมใด|Bulls,Knicks,Timberwolves,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bulls
+2|DeMar DeRozan · Zach LaVine · Nikola Vucevic เคยเล่นด้วยกันที่ทีมใด|Bulls,Kings,Magic,Raptors|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bulls
+1|Joel Embiid · Ben Simmons · Jimmy Butler เคยเล่นด้วยกันที่ทีมใด|76ers,Nets,Timberwolves,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ 76ers
+1|Jimmy Butler · Bam Adebayo · Tyler Herro เคยเล่นด้วยกันที่ทีมใด|Heat,Bulls,Warriors,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Heat
+1|John Stockton · Karl Malone · Jeff Hornacek เคยเล่นด้วยกันที่ทีมใด|Jazz,Suns,Lakers,76ers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Jazz
+2|Donovan Mitchell · Rudy Gobert · Mike Conley เคยเล่นด้วยกันที่ทีมใด|Jazz,Cavaliers,Grizzlies,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Jazz
+1|Anthony Edwards · Rudy Gobert · Karl-Anthony Towns เคยเล่นด้วยกันที่ทีมใด|Timberwolves,Jazz,Knicks,Nuggets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Timberwolves
+0|Jalen Brunson · Karl-Anthony Towns · OG Anunoby เคยเล่นด้วยกันที่ทีมใด|Knicks,Mavericks,Raptors,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Knicks
+1|Damian Lillard · CJ McCollum · Jusuf Nurkic เคยเล่นด้วยกันที่ทีมใด|Trail Blazers,Pelicans,Suns,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Trail Blazers
+2|Chauncey Billups · Ben Wallace · Richard Hamilton · Rasheed Wallace เคยเล่นด้วยกันที่ทีมใด|Pistons,Nuggets,Trail Blazers,Bulls|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pistons
+0|LeBron James · Kyrie Irving · J.R. Smith · Tristan Thompson เคยเล่นด้วยกันที่ทีมใด|Cavaliers,Celtics,Lakers,Knicks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Cavaliers
+1|LeBron James · Dwyane Wade · Ray Allen · Chris Bosh เคยเล่นด้วยกันที่ทีมใด|Heat,Celtics,Cavaliers,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Heat
+2|LeBron James · Shaquille O’Neal · Mo Williams เคยเล่นด้วยกันที่ทีมใด|Cavaliers,Heat,Lakers,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Cavaliers
+0|Stephen Curry · Klay Thompson · Andre Iguodala เคยเล่นด้วยกันที่ทีมใด|Warriors,Nuggets,76ers,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+1|Kevin Durant · Stephen Curry · DeMarcus Cousins เคยเล่นด้วยกันที่ทีมใด|Warriors,Kings,Pelicans,Thunder|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+1|Kyrie Irving · Jayson Tatum · Gordon Hayward เคยเล่นด้วยกันที่ทีมใด|Celtics,Cavaliers,Jazz,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Celtics
+2|Kyrie Irving · Kevin Durant · Blake Griffin เคยเล่นด้วยกันที่ทีมใด|Nets,Clippers,Pistons,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nets
+1|Kobe Bryant · Dwight Howard · Steve Nash · Pau Gasol เคยเล่นด้วยกันที่ทีมใด|Lakers,Suns,Magic,Rockets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+2|Kobe Bryant · Karl Malone · Gary Payton เคยเล่นด้วยกันที่ทีมใด|Lakers,Jazz,Heat,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+2|Michael Jordan · Scottie Pippen · Toni Kukoc · Steve Kerr เคยเล่นด้วยกันที่ทีมใด|Bulls,Spurs,Wizards,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bulls
+1|Tim Duncan · Kawhi Leonard · Tony Parker เคยเล่นด้วยกันที่ทีมใด|Spurs,Raptors,Hornets,Clippers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Spurs
+2|Hakeem Olajuwon · Clyde Drexler · Robert Horry เคยเล่นด้วยกันที่ทีมใด|Rockets,Trail Blazers,Lakers,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+2|Hakeem Olajuwon · Charles Barkley · Scottie Pippen เคยเล่นด้วยกันที่ทีมใด|Rockets,Bulls,Suns,76ers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+1|Paul Pierce · Kevin Garnett · Deron Williams เคยเล่นด้วยกันที่ทีมใด|Nets,Celtics,Jazz,Wizards|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nets
+1|Dwyane Wade · Jimmy Butler · Rajon Rondo เคยเล่นด้วยกันที่ทีมใด|Bulls,Heat,Celtics,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bulls
+1|Carmelo Anthony · Amar’e Stoudemire · Tyson Chandler เคยเล่นด้วยกันที่ทีมใด|Knicks,Suns,Nuggets,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Knicks
+2|Carmelo Anthony · James Harden · Chris Paul เคยเล่นด้วยกันที่ทีมใด|Rockets,Thunder,Clippers,Knicks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+1|Russell Westbrook · LeBron James · Anthony Davis เคยเล่นด้วยกันที่ทีมใด|Lakers,Thunder,Cavaliers,Pelicans|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+0|Russell Westbrook · James Harden · Eric Gordon เคยเล่นด้วยกันที่ทีมใด|Rockets,Thunder,Clippers,Pelicans|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+2|Anthony Davis · DeMarcus Cousins · Jrue Holiday เคยเล่นด้วยกันที่ทีมใด|Pelicans,Kings,Lakers,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pelicans
+1|Anthony Davis · Kyrie Irving · Klay Thompson เคยเล่นด้วยกันที่ทีมใด|Mavericks,Warriors,Lakers,Celtics|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Mavericks
+0|Victor Wembanyama · De’Aaron Fox · Stephon Castle เคยเล่นด้วยกันที่ทีมใด|Spurs,Kings,Rockets,Hawks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Spurs
+0|Cade Cunningham · Jalen Duren · Ausar Thompson เคยเล่นด้วยกันที่ทีมใด|Pistons,Magic,Rockets,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pistons
+0|Paolo Banchero · Franz Wagner · Jalen Suggs เคยเล่นด้วยกันที่ทีมใด|Magic,Pacers,Thunder,Pistons|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Magic
+0|Ja Morant · Jaren Jackson Jr. · Desmond Bane เคยเล่นด้วยกันที่ทีมใด|Grizzlies,Pelicans,Hawks,Magic|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Grizzlies
+1|Tyrese Haliburton · Pascal Siakam · Myles Turner เคยเล่นด้วยกันที่ทีมใด|Pacers,Raptors,Kings,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pacers
+1|Trae Young · Dejounte Murray · Clint Capela เคยเล่นด้วยกันที่ทีมใด|Hawks,Spurs,Rockets,Pelicans|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Hawks
+2|Damian Lillard · LaMarcus Aldridge · Nicolas Batum เคยเล่นด้วยกันที่ทีมใด|Trail Blazers,Spurs,Hornets,Clippers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Trail Blazers
+1|Donovan Mitchell · Darius Garland · Evan Mobley เคยเล่นด้วยกันที่ทีมใด|Cavaliers,Jazz,Clippers,Raptors|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Cavaliers
+0|Jalen Brunson · Josh Hart · Mikal Bridges เคยเล่นด้วยกันที่ทีมใด|Knicks,Suns,Mavericks,Nets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Knicks
+2|Jason Kidd · Vince Carter · Richard Jefferson เคยเล่นด้วยกันที่ทีมใด|Nets,Mavericks,Raptors,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nets
+2|Baron Davis · Stephen Jackson · Monta Ellis เคยเล่นด้วยกันที่ทีมใด|Warriors,Hornets,Bucks,Clippers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+1|Chris Webber · Mike Bibby · Peja Stojakovic เคยเล่นด้วยกันที่ทีมใด|Kings,Wizards,Grizzlies,Hawks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Kings
+1|Ray Allen · Glenn Robinson · Sam Cassell เคยเล่นด้วยกันที่ทีมใด|Bucks,SuperSonics,Celtics,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Bucks`);
+add("",`
+0|ฉายา “The Brodie” คือใคร|Russell Westbrook,James Harden,Kevin Durant,Derrick Rose|“The Brodie” คือฉายาของ Russell Westbrook
+0|ฉายา “Dame” คือใคร|Damian Lillard,Darius Garland,Stephen Curry,Devin Booker|“Dame” คือฉายาของ Damian Lillard
+1|ฉายา “The Mailman” คือใคร|Karl Malone,John Stockton,Charles Barkley,Moses Malone|“The Mailman” คือฉายาของ Karl Malone
+1|ฉายา “The Dream” คือใคร|Hakeem Olajuwon,Patrick Ewing,David Robinson,Clyde Drexler|“The Dream” คือฉายาของ Hakeem Olajuwon
+1|ฉายา “The Admiral” คือใคร|David Robinson,Tim Duncan,Alonzo Mourning,Patrick Ewing|“The Admiral” คือฉายาของ David Robinson
+1|ฉายา “Point God” คือใคร|Chris Paul,Steve Nash,Jason Kidd,John Stockton|“Point God” คือฉายาของ Chris Paul
+1|ฉายา “Spida” คือใคร|Donovan Mitchell,Jayson Tatum,Anthony Edwards,Bradley Beal|“Spida” คือฉายาของ Donovan Mitchell
+2|ฉายา “The Glove” คือใคร|Gary Payton,Scottie Pippen,Ron Artest,Ben Wallace|“The Glove” คือฉายาของ Gary Payton
+2|ฉายา “The Big Ticket” คือใคร|Kevin Garnett,Shaquille O’Neal,Chris Webber,Rasheed Wallace|“The Big Ticket” คือฉายาของ Kevin Garnett
+2|ฉายา “Agent Zero” คือใคร|Gilbert Arenas,Damian Lillard,Russell Westbrook,Baron Davis|“Agent Zero” คือฉายาของ Gilbert Arenas`);
+add("กฎ",`
+0|NBA มีทั้งหมดกี่ทีม|30,28,32,24|แบ่งเป็นสองคอนเฟอเรนซ์ ฝั่งละ 15 ทีม
+0|ฤดูกาลปกติของ NBA ปกติแข่งทีมละกี่เกม|82,72,66,90|ทีมละ 82 เกม
+0|ซีรีส์เพลย์ออฟต้องชนะกี่เกมจึงผ่านรอบ|4,3,5,2|ระบบชนะ 4 ใน 7 เกม
+1|หลังรีบาวด์เกมรุก ช็อตคล็อกรีเซ็ตเป็นกี่วินาที|14,24,12,10|กฎ 14 วินาที
+1|ผู้เล่นเกมรุกยืนในเขตใต้แป้นได้นานสุดกี่วินาที|3,5,2,8|เรียกว่ากฎ 3 วินาที
+1|ส่งบอลเข้าสนามต้องส่งภายในกี่วินาที|5,3,8,10|เกินแล้วเสียการครองบอล
+2|เส้นสามแต้ม NBA จุดไกลสุดอยู่ห่างจากห่วงประมาณเท่าไร|7.24 เมตร,6.75 เมตร,6.02 เมตร,8.10 เมตร|เท่ากับ 23 ฟุต 9 นิ้ว`);
+add("ท่าไม้ตาย",`
+0|ท่าสกายฮุกเป็นของใคร|Kareem Abdul-Jabbar,Wilt Chamberlain,Bill Russell,Moses Malone|สกายฮุกเป็นหนึ่งในท่าที่ป้องกันยากที่สุด
+1|ท่า Dream Shake เป็นของใคร|Hakeem Olajuwon,Shaquille O’Neal,Patrick Ewing,David Robinson|ฟุตเวิร์กใต้แป้นของ Hakeem
+0|ใครขึ้นชื่อเรื่องครอสโอเวอร์จนคู่แข่งเสียหลัก|Allen Iverson,Tim Duncan,Ben Wallace,Yao Ming|ครอสโอเวอร์คือท่าดังของ Iverson
+0|ใครขึ้นชื่อเรื่องจ่ายบอลแบบไม่มองในยุค Showtime|Magic Johnson,Larry Bird,Isiah Thomas,John Stockton|Magic คือหัวใจของ Showtime Lakers
+1|ใครขึ้นชื่อเรื่องชู้ตชิ่งแป้นจนเป็นเอกลักษณ์|Tim Duncan,Dirk Nowitzki,Ray Allen,Reggie Miller|แบงก์ช็อตของ Duncan`);
+add("ชื่อทีมเดิม",`
+1|Washington Wizards เคยใช้ชื่ออะไร|Bullets,Senators,Capitals,Nationals|เปลี่ยนเป็น Wizards ในปี 1997
+1|Los Angeles Lakers ย้ายมาจากเมืองใด|Minneapolis,Milwaukee,Detroit,Chicago|ชื่อ Lakers มาจากดินแดนทะเลสาบในมินนิโซตา
+1|Utah Jazz ย้ายมาจากเมืองใด|New Orleans,Memphis,Denver,Kansas City|ย้ายในปี 1979
+2|Philadelphia 76ers เดิมคือทีมใด|Syracuse Nationals,Rochester Royals,Fort Wayne Pistons,Buffalo Braves|ย้ายมา Philadelphia ในปี 1963
+2|Sacramento Kings เคยใช้ชื่อใด|Cincinnati Royals,Baltimore Bullets,St. Louis Bombers,Chicago Zephyrs|เคยเป็น Royals ก่อนเปลี่ยนเป็น Kings
+2|LA Clippers เคยใช้ชื่อใด|Buffalo Braves,Vancouver Grizzlies,Seattle SuperSonics,Syracuse Nationals|จาก Buffalo ไป San Diego แล้วมา Los Angeles`);
+add("สนาม",`
+0|สนามเหย้าของ Dallas Mavericks คือที่ใด|American Airlines Center,Toyota Center,Ball Arena,State Farm Arena|Dallas Mavericks เล่นที่ American Airlines Center
+1|สนามเหย้าของ Toronto Raptors คือที่ใด|Scotiabank Arena,Target Center,Barclays Center,Paycom Center|Toronto Raptors เล่นที่ Scotiabank Arena
+1|สนามเหย้าของ Denver Nuggets คือที่ใด|Ball Arena,Moda Center,Toyota Center,United Center|Denver Nuggets เล่นที่ Ball Arena
+1|สนามเหย้าของ Miami Heat คือที่ใด|Kaseya Center,State Farm Arena,Barclays Center,Fiserv Forum|Miami Heat เล่นที่ Kaseya Center
+2|สนามเหย้าของ Oklahoma City Thunder คือที่ใด|Paycom Center,Frost Bank Center,Gainbridge Fieldhouse,Toyota Center|Oklahoma City Thunder เล่นที่ Paycom Center
+2|สนามเหย้าของ Indiana Pacers คือที่ใด|Gainbridge Fieldhouse,Paycom Center,Target Center,State Farm Arena|Indiana Pacers เล่นที่ Gainbridge Fieldhouse`);
+add("เบอร์เสื้อ",`
+0|Dwyane Wade โด่งดังกับเสื้อเบอร์ใด|3,13,6,1|Dwyane Wade กับเบอร์ 3
+1|Dirk Nowitzki โด่งดังกับเสื้อเบอร์ใด|41,14,21,44|Dirk Nowitzki กับเบอร์ 41
+0|Kevin Durant โด่งดังกับเสื้อเบอร์ใด|35,23,30,13|Kevin Durant กับเบอร์ 35
+0|Nikola Jokic โด่งดังกับเสื้อเบอร์ใด|15,1,11,55|Nikola Jokic กับเบอร์ 15
+0|Luka Doncic โด่งดังกับเสื้อเบอร์ใด|77,7,70,11|Luka Doncic กับเบอร์ 77
+1|Kawhi Leonard โด่งดังกับเสื้อเบอร์ใด|2,22,4,21|Kawhi Leonard กับเบอร์ 2
+1|Allen Iverson โด่งดังกับเสื้อเบอร์ใด|3,1,13,0|Allen Iverson กับเบอร์ 3
+2|Hakeem Olajuwon โด่งดังกับเสื้อเบอร์ใด|34,33,50,44|Hakeem Olajuwon กับเบอร์ 34
+2|Scottie Pippen โด่งดังกับเสื้อเบอร์ใด|33,23,34,91|Scottie Pippen กับเบอร์ 33`);
+add("สถิติ",`
+1|ใครทำสตีลรวมสูงสุดตลอดกาล|John Stockton,Jason Kidd,Chris Paul,Michael Jordan|Stockton นำทั้งสตีลและแอสซิสต์
+1|ใครบล็อกรวมสูงสุดตลอดกาล|Hakeem Olajuwon,Dikembe Mutombo,Kareem Abdul-Jabbar,Tim Duncan|นับตั้งแต่ลีกเริ่มเก็บสถิติบล็อก
+2|ใครมีแต้มเฉลี่ยตลอดอาชีพสูงสุดในฤดูกาลปกติ|Michael Jordan,Wilt Chamberlain,LeBron James,Elgin Baylor|Jordan เฉลี่ยราว 30.1 แต้ม
+2|ใครทำแอสซิสต์มากที่สุดในเกมเดียว|Scott Skiles,John Stockton,Magic Johnson,Rajon Rondo|Skiles ทำ 30 แอสซิสต์ในปี 1990
+2|ใครทำรีบาวด์มากที่สุดในเกมเดียว|Wilt Chamberlain,Bill Russell,Dennis Rodman,Moses Malone|Chamberlain เก็บ 55 รีบาวด์ในปี 1960`);
+add("",`
+2|ทีมใดคว้าแชมป์ NBA ปี 2000|Lakers,Mavericks,Celtics,Nuggets|Lakers คือแชมป์ปี 2000
+2|ทีมใดคว้าแชมป์ NBA ปี 2001|Lakers,Thunder,Bucks,Cavaliers|Lakers คือแชมป์ปี 2001
+2|ทีมใดคว้าแชมป์ NBA ปี 2002|Lakers,Raptors,Cavaliers,Mavericks|Lakers คือแชมป์ปี 2002
+2|ทีมใดคว้าแชมป์ NBA ปี 2003|Spurs,Raptors,Bucks,Pistons|Spurs คือแชมป์ปี 2003
+2|ทีมใดคว้าแชมป์ NBA ปี 2005|Spurs,Heat,Bucks,Cavaliers|Spurs คือแชมป์ปี 2005
+2|ทีมใดคว้าแชมป์ NBA ปี 2006|Heat,Nuggets,Warriors,Cavaliers|Heat คือแชมป์ปี 2006
+2|ทีมใดคว้าแชมป์ NBA ปี 2007|Spurs,Heat,Cavaliers,Pistons|Spurs คือแชมป์ปี 2007
+2|ทีมใดคว้าแชมป์ NBA ปี 2009|Lakers,Nuggets,Bucks,Spurs|Lakers คือแชมป์ปี 2009
+1|ทีมใดคว้าแชมป์ NBA ปี 2010|Lakers,Cavaliers,Heat,Spurs|Lakers คือแชมป์ปี 2010
+1|ทีมใดคว้าแชมป์ NBA ปี 2011|Mavericks,Bucks,Spurs,Thunder|Mavericks คือแชมป์ปี 2011
+1|ทีมใดคว้าแชมป์ NBA ปี 2012|Heat,Nuggets,Bucks,Knicks|Heat คือแชมป์ปี 2012
+1|ทีมใดคว้าแชมป์ NBA ปี 2013|Heat,Bucks,Raptors,Celtics|Heat คือแชมป์ปี 2013
+1|ทีมใดคว้าแชมป์ NBA ปี 2014|Spurs,Knicks,Mavericks,Celtics|Spurs คือแชมป์ปี 2014
+1|ทีมใดคว้าแชมป์ NBA ปี 2015|Warriors,Pistons,Cavaliers,Raptors|Warriors คือแชมป์ปี 2015
+1|ทีมใดคว้าแชมป์ NBA ปี 2016|Cavaliers,Lakers,Raptors,Heat|Cavaliers คือแชมป์ปี 2016
+1|ทีมใดคว้าแชมป์ NBA ปี 2018|Warriors,Cavaliers,Raptors,Spurs|Warriors คือแชมป์ปี 2018
+1|ทีมใดคว้าแชมป์ NBA ปี 2020|Lakers,Thunder,Heat,Mavericks|Lakers คือแชมป์ปี 2020
+1|ทีมใดคว้าแชมป์ NBA ปี 2022|Warriors,Cavaliers,Pistons,Thunder|Warriors คือแชมป์ปี 2022
+1|ทีมใดคว้าแชมป์ NBA ปี 2026|Knicks,Spurs,Bucks,Warriors|Knicks คือแชมป์ปี 2026`);
+add("ดราฟต์",`
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2000|Kenyon Martin,Deandre Ayton,Markelle Fultz,John Wall|Kenyon Martin คืออันดับ 1 ปี 2000
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2001|Kwame Brown,Kyrie Irving,John Wall,Derrick Rose|Kwame Brown คืออันดับ 1 ปี 2001
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2002|Yao Ming,Kyrie Irving,Karl-Anthony Towns,Ben Simmons|Yao Ming คืออันดับ 1 ปี 2002
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2003|LeBron James,Derrick Rose,Blake Griffin,Karl-Anthony Towns|LeBron James คืออันดับ 1 ปี 2003
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2004|Dwight Howard,Derrick Rose,Andrew Wiggins,John Wall|Dwight Howard คืออันดับ 1 ปี 2004
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2005|Andrew Bogut,John Wall,Markelle Fultz,LeBron James|Andrew Bogut คืออันดับ 1 ปี 2005
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2006|Andrea Bargnani,Karl-Anthony Towns,LeBron James,Blake Griffin|Andrea Bargnani คืออันดับ 1 ปี 2006
+2|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2007|Greg Oden,Andrew Wiggins,Anthony Davis,Dwight Howard|Greg Oden คืออันดับ 1 ปี 2007
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2008|Derrick Rose,Kyrie Irving,Blake Griffin,Kwame Brown|Derrick Rose คืออันดับ 1 ปี 2008
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2009|Blake Griffin,Karl-Anthony Towns,Ben Simmons,LeBron James|Blake Griffin คืออันดับ 1 ปี 2009
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2010|John Wall,Markelle Fultz,Kyrie Irving,Andrea Bargnani|John Wall คืออันดับ 1 ปี 2010
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2011|Kyrie Irving,Andrew Wiggins,John Wall,Blake Griffin|Kyrie Irving คืออันดับ 1 ปี 2011
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2012|Anthony Davis,Kenyon Martin,Markelle Fultz,John Wall|Anthony Davis คืออันดับ 1 ปี 2012
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2014|Andrew Wiggins,LeBron James,Anthony Davis,Kyrie Irving|Andrew Wiggins คืออันดับ 1 ปี 2014
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2015|Karl-Anthony Towns,Andrew Wiggins,Dwight Howard,Derrick Rose|Karl-Anthony Towns คืออันดับ 1 ปี 2015
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2016|Ben Simmons,Andrew Wiggins,Andrew Bogut,Kenyon Martin|Ben Simmons คืออันดับ 1 ปี 2016
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2017|Markelle Fultz,Greg Oden,Kyrie Irving,Ben Simmons|Markelle Fultz คืออันดับ 1 ปี 2017
+1|ใครถูกเลือกเป็นอันดับ 1 ในดราฟต์ปี 2018|Deandre Ayton,Kwame Brown,Kenyon Martin,Andrea Bargnani|Deandre Ayton คืออันดับ 1 ปี 2018`);
+add("ประเทศ",`
+0|Dirk Nowitzki มาจากประเทศใด|เยอรมนี,ออสเตรเลีย,ลิทัวเนีย,บราซิล|Dirk Nowitzki มาจากเยอรมนี
+1|Steve Nash มาจากประเทศใด|แคนาดา,แคเมอรูน,ตุรกี,อาร์เจนตินา|Steve Nash มาจากแคนาดา
+1|Tony Parker มาจากประเทศใด|ฝรั่งเศส,ญี่ปุ่น,บอสเนียและเฮอร์เซโกวีนา,ลัตเวีย|Tony Parker มาจากฝรั่งเศส
+1|Manu Ginobili มาจากประเทศใด|อาร์เจนตินา,นิวซีแลนด์,ฝรั่งเศส,สเปน|Manu Ginobili มาจากอาร์เจนตินา
+0|Pau Gasol มาจากประเทศใด|สเปน,สโลวีเนีย,อิสราเอล,ดีอาร์คองโก|Pau Gasol มาจากสเปน
+0|Shai Gilgeous-Alexander มาจากประเทศใด|แคนาดา,บราซิล,ออสเตรเลีย,สเปน|Shai Gilgeous-Alexander มาจากแคนาดา
+1|Jamal Murray มาจากประเทศใด|แคนาดา,เซอร์เบีย,ฟินแลนด์,นิวซีแลนด์|Jamal Murray มาจากแคนาดา
+1|Joel Embiid มาจากประเทศใด|แคเมอรูน,สโลวีเนีย,เซอร์เบีย,ฟินแลนด์|Joel Embiid มาจากแคเมอรูน
+2|Pascal Siakam มาจากประเทศใด|แคเมอรูน,สโลวีเนีย,ลิทัวเนีย,ไนจีเรีย|Pascal Siakam มาจากแคเมอรูน
+1|Domantas Sabonis มาจากประเทศใด|ลิทัวเนีย,สโลวีเนีย,ฝรั่งเศส,นิวซีแลนด์|Domantas Sabonis มาจากลิทัวเนีย
+1|Kristaps Porzingis มาจากประเทศใด|ลัตเวีย,ดีอาร์คองโก,บราซิล,นิวซีแลนด์|Kristaps Porzingis มาจากลัตเวีย
+2|Nikola Vucevic มาจากประเทศใด|มอนเตเนโกร,ฝรั่งเศส,ไนจีเรีย,กรีซ|Nikola Vucevic มาจากมอนเตเนโกร
+0|Rudy Gobert มาจากประเทศใด|ฝรั่งเศส,อิสราเอล,แคนาดา,บราซิล|Rudy Gobert มาจากฝรั่งเศส
+1|Alperen Sengun มาจากประเทศใด|ตุรกี,มอนเตเนโกร,ลัตเวีย,กรีซ|Alperen Sengun มาจากตุรกี
+1|Lauri Markkanen มาจากประเทศใด|ฟินแลนด์,นิวซีแลนด์,ออสเตรเลีย,เยอรมนี|Lauri Markkanen มาจากฟินแลนด์
+1|Rui Hachimura มาจากประเทศใด|ญี่ปุ่น,สเปน,แคเมอรูน,แคนาดา|Rui Hachimura มาจากญี่ปุ่น
+1|Ben Simmons มาจากประเทศใด|ออสเตรเลีย,ลัตเวีย,นิวซีแลนด์,เซอร์เบีย|Ben Simmons มาจากออสเตรเลีย
+2|Josh Giddey มาจากประเทศใด|ออสเตรเลีย,แคเมอรูน,โครเอเชีย,ไนจีเรีย|Josh Giddey มาจากออสเตรเลีย
+2|Steven Adams มาจากประเทศใด|นิวซีแลนด์,ญี่ปุ่น,อาร์เจนตินา,ไนจีเรีย|Steven Adams มาจากนิวซีแลนด์
+1|Hakeem Olajuwon มาจากประเทศใด|ไนจีเรีย,เซอร์เบีย,สเปน,ตุรกี|Hakeem Olajuwon มาจากไนจีเรีย
+2|Dikembe Mutombo มาจากประเทศใด|ดีอาร์คองโก,อิสราเอล,โครเอเชีย,สโลวีเนีย|Dikembe Mutombo มาจากดีอาร์คองโก
+2|Jusuf Nurkic มาจากประเทศใด|บอสเนียและเฮอร์เซโกวีนา,ญี่ปุ่น,ฝรั่งเศส,ดีอาร์คองโก|Jusuf Nurkic มาจากบอสเนียและเฮอร์เซโกวีนา
+2|Ivica Zubac มาจากประเทศใด|โครเอเชีย,บอสเนียและเฮอร์เซโกวีนา,ออสเตรเลีย,บราซิล|Ivica Zubac มาจากโครเอเชีย
+2|Deni Avdija มาจากประเทศใด|อิสราเอล,ตุรกี,ลัตเวีย,แคเมอรูน|Deni Avdija มาจากอิสราเอล`);
+add("มหาลัย",`
+0|Michael Jordan เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|North Carolina,Arizona State,Duke,Arizona|Michael Jordan มาจาก North Carolina
+0|Stephen Curry เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Davidson,UConn,Georgetown,UCLA|Stephen Curry มาจาก Davidson
+1|Tim Duncan เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Wake Forest,Duke,Michigan State,UConn|Tim Duncan มาจาก Wake Forest
+1|Shaquille O’Neal เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|LSU,Arizona,Davidson,Indiana State|Shaquille O’Neal มาจาก LSU
+1|Kevin Durant เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Texas,Villanova,Murray State,Fresno State|Kevin Durant มาจาก Texas
+2|Kawhi Leonard เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|San Diego State,Wake Forest,Kentucky,Michigan State|Kawhi Leonard มาจาก San Diego State
+1|Russell Westbrook เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|UCLA,Villanova,Michigan State,San Diego State|Russell Westbrook มาจาก UCLA
+1|James Harden เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Arizona State,Fresno State,Syracuse,San Diego State|James Harden มาจาก Arizona State
+1|Anthony Davis เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kentucky,Syracuse,Marquette,Davidson|Anthony Davis มาจาก Kentucky
+0|Zion Williamson เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Duke,Georgetown,Fresno State,Michigan State|Zion Williamson มาจาก Duke
+1|Carmelo Anthony เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Syracuse,Kentucky,San Diego State,Weber State|Carmelo Anthony มาจาก Syracuse
+2|Dwyane Wade เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Marquette,Georgetown,Texas,Arizona|Dwyane Wade มาจาก Marquette
+1|Allen Iverson เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Georgetown,Kansas,Texas,Murray State|Allen Iverson มาจาก Georgetown
+2|Larry Bird เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Indiana State,Fresno State,Weber State,UCLA|Larry Bird มาจาก Indiana State
+1|Magic Johnson เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Michigan State,Arizona,Texas,LSU|Magic Johnson มาจาก Michigan State
+2|Damian Lillard เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Weber State,Villanova,Davidson,Washington State|Damian Lillard มาจาก Weber State
+1|Jayson Tatum เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Duke,LSU,Texas,Murray State|Jayson Tatum มาจาก Duke
+1|Jalen Brunson เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Villanova,Georgetown,Michigan State,Kansas|Jalen Brunson มาจาก Villanova
+0|Cooper Flagg เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Duke,UCLA,Texas,Michigan State|Cooper Flagg มาจาก Duke
+1|Trae Young เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Oklahoma,Wake Forest,Kansas,Villanova|Trae Young มาจาก Oklahoma
+2|Ja Morant เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Murray State,Indiana State,Kansas,North Carolina|Ja Morant มาจาก Murray State
+2|Klay Thompson เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Washington State,Kansas,Indiana State,Syracuse|Klay Thompson มาจาก Washington State
+1|Devin Booker เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kentucky,Syracuse,Murray State,Arizona|Devin Booker มาจาก Kentucky
+2|Paul George เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Fresno State,Arizona,LSU,Syracuse|Paul George มาจาก Fresno State`);
+add("ไฟนอล",`
+2|ไฟนอลปี 1991 ใครเจอใคร|Bulls พบ Lakers,Bulls พบ Suns,Bulls พบ Trail Blazers,Bulls พบ Warriors|Bulls ชนะ 4-1
+2|ไฟนอลปี 1992 ใครเจอใคร|Bulls พบ Trail Blazers,Bulls พบ Spurs,Bulls พบ SuperSonics,Bulls พบ Lakers|Bulls ชนะ 4-2
+2|ไฟนอลปี 1993 ใครเจอใคร|Bulls พบ Suns,Bulls พบ Knicks,Bulls พบ Thunder,Bulls พบ SuperSonics|Bulls ชนะ 4-2
+2|ไฟนอลปี 1994 ใครเจอใคร|Rockets พบ Knicks,Rockets พบ Jazz,Rockets พบ Celtics,Rockets พบ Suns|Rockets ชนะ 4-3
+2|ไฟนอลปี 1995 ใครเจอใคร|Rockets พบ Magic,Rockets พบ Nets,Rockets พบ Heat,Rockets พบ Cavaliers|Rockets ชนะ 4-0
+2|ไฟนอลปี 1996 ใครเจอใคร|Bulls พบ SuperSonics,Bulls พบ Trail Blazers,Bulls พบ Cavaliers,Bulls พบ Raptors|Bulls ชนะ 4-2
+2|ไฟนอลปี 1997 ใครเจอใคร|Bulls พบ Jazz,Bulls พบ Suns,Bulls พบ Lakers,Bulls พบ 76ers|Bulls ชนะ 4-2
+2|ไฟนอลปี 1998 ใครเจอใคร|Bulls พบ Jazz,Bulls พบ Thunder,Bulls พบ Celtics,Bulls พบ Cavaliers|Bulls ชนะ 4-2
+2|ไฟนอลปี 1999 ใครเจอใคร|Spurs พบ Knicks,Spurs พบ Bulls,Spurs พบ Lakers,Spurs พบ Magic|Spurs ชนะ 4-1
+1|ไฟนอลปี 2000 ใครเจอใคร|Lakers พบ Pacers,Lakers พบ 76ers,Lakers พบ Suns,Lakers พบ Pistons|Lakers ชนะ 4-2
+1|ไฟนอลปี 2001 ใครเจอใคร|Lakers พบ 76ers,Lakers พบ Suns,Lakers พบ Magic,Lakers พบ Thunder|Lakers ชนะ 4-1
+1|ไฟนอลปี 2002 ใครเจอใคร|Lakers พบ Nets,Lakers พบ Magic,Lakers พบ Pacers,Lakers พบ SuperSonics|Lakers ชนะ 4-0
+1|ไฟนอลปี 2003 ใครเจอใคร|Spurs พบ Nets,Spurs พบ 76ers,Spurs พบ Cavaliers,Spurs พบ Suns|Spurs ชนะ 4-2
+1|ไฟนอลปี 2004 ใครเจอใคร|Pistons พบ Lakers,Pistons พบ Mavericks,Pistons พบ Spurs,Pistons พบ Cavaliers|Pistons ชนะ 4-1
+1|ไฟนอลปี 2005 ใครเจอใคร|Spurs พบ Pistons,Spurs พบ Magic,Spurs พบ Nets,Spurs พบ Lakers|Spurs ชนะ 4-3
+1|ไฟนอลปี 2006 ใครเจอใคร|Heat พบ Mavericks,Heat พบ Thunder,Heat พบ Pacers,Heat พบ 76ers|Heat ชนะ 4-2
+1|ไฟนอลปี 2007 ใครเจอใคร|Spurs พบ Cavaliers,Spurs พบ Celtics,Spurs พบ Heat,Spurs พบ Raptors|Spurs ชนะ 4-0
+1|ไฟนอลปี 2008 ใครเจอใคร|Celtics พบ Lakers,Celtics พบ Heat,Celtics พบ Pacers,Celtics พบ Rockets|Celtics ชนะ 4-2
+1|ไฟนอลปี 2009 ใครเจอใคร|Lakers พบ Magic,Lakers พบ Cavaliers,Lakers พบ 76ers,Lakers พบ Trail Blazers|Lakers ชนะ 4-1
+0|ไฟนอลปี 2010 ใครเจอใคร|Lakers พบ Celtics,Lakers พบ Magic,Lakers พบ Warriors,Lakers พบ Bulls|Lakers ชนะ 4-3
+0|ไฟนอลปี 2011 ใครเจอใคร|Mavericks พบ Heat,Mavericks พบ SuperSonics,Mavericks พบ Rockets,Mavericks พบ Trail Blazers|Mavericks ชนะ 4-2
+0|ไฟนอลปี 2012 ใครเจอใคร|Heat พบ Thunder,Heat พบ Rockets,Heat พบ Cavaliers,Heat พบ Lakers|Heat ชนะ 4-1
+0|ไฟนอลปี 2013 ใครเจอใคร|Heat พบ Spurs,Heat พบ Mavericks,Heat พบ Pacers,Heat พบ Cavaliers|Heat ชนะ 4-3
+0|ไฟนอลปี 2014 ใครเจอใคร|Spurs พบ Heat,Spurs พบ Nets,Spurs พบ Pacers,Spurs พบ 76ers|Spurs ชนะ 4-1
+0|ไฟนอลปี 2015 ใครเจอใคร|Warriors พบ Cavaliers,Warriors พบ Rockets,Warriors พบ Heat,Warriors พบ Jazz|Warriors ชนะ 4-2
+0|ไฟนอลปี 2017 ใครเจอใคร|Warriors พบ Cavaliers,Warriors พบ Magic,Warriors พบ Heat,Warriors พบ 76ers|Warriors ชนะ 4-1
+0|ไฟนอลปี 2018 ใครเจอใคร|Warriors พบ Cavaliers,Warriors พบ Bulls,Warriors พบ Spurs,Warriors พบ Suns|Warriors ชนะ 4-0
+0|ไฟนอลปี 2019 ใครเจอใคร|Raptors พบ Warriors,Raptors พบ Jazz,Raptors พบ Thunder,Raptors พบ Knicks|Raptors ชนะ 4-2`);
+add("เคยอยู่: ยุคนี้",`
+1|ใครเคยเล่นให้ 76ers, Pelicans, Bucks, Celtics|Jrue Holiday,Khris Middleton,Marcus Smart,Tobias Harris|Jrue Holiday เคยเล่นให้ 76ers, Pelicans, Bucks, Celtics
+2|ใครเคยเล่นให้ Timberwolves, Jazz, Suns, Cavaliers|Ricky Rubio,Mike Conley,Jae Crowder,Kevin Love|Ricky Rubio เคยเล่นให้ Timberwolves, Jazz, Suns, Cavaliers
+2|ใครเคยเล่นให้ Magic, Thunder, Pacers, Rockets, Heat|Victor Oladipo,Domantas Sabonis,Eric Gordon,Dion Waiters|Victor Oladipo เคยเล่นให้ Magic, Thunder, Pacers, Rockets, Heat
+1|ใครเคยเล่นให้ Lakers, Nets, Warriors, Timberwolves|D’Angelo Russell,Andrew Wiggins,Kevin Durant,Julius Randle|D’Angelo Russell เคยเล่นให้ Lakers, Nets, Warriors, Timberwolves
+0|ใครเคยเล่นให้ Timberwolves, Warriors, Heat|Andrew Wiggins,Jimmy Butler,Kevin Love,D’Angelo Russell|Andrew Wiggins เคยเล่นให้ Timberwolves, Warriors, Heat
+1|ใครเคยเล่นให้ Lakers, Pelicans, Knicks, Timberwolves|Julius Randle,Lonzo Ball,Brandon Ingram,Karl-Anthony Towns|Julius Randle เคยเล่นให้ Lakers, Pelicans, Knicks, Timberwolves
+1|ใครเคยเล่นให้ Lakers, Pelicans, Raptors|Brandon Ingram,Lonzo Ball,Josh Hart,Anthony Davis|Brandon Ingram เคยเล่นให้ Lakers, Pelicans, Raptors
+1|ใครเคยเล่นให้ Timberwolves, Bulls, Kings|Zach LaVine,Jimmy Butler,Derrick Rose,Buddy Hield|Zach LaVine เคยเล่นให้ Timberwolves, Bulls, Kings
+0|ใครเคยเล่นให้ Warriors, Mavericks|Klay Thompson,Stephen Curry,Draymond Green,Andre Iguodala|Klay Thompson เคยเล่นให้ Warriors, Mavericks
+0|ใครเคยเล่นให้ Kings, Spurs|De’Aaron Fox,Domantas Sabonis,Stephon Castle,Devin Vassell|De’Aaron Fox เคยเล่นให้ Kings, Spurs
+2|ใครเคยเล่นให้ Pelicans, Kings, Pacers, 76ers, Warriors|Buddy Hield,Tyrese Haliburton,Harrison Barnes,Tyreke Evans|Buddy Hield เคยเล่นให้ Pelicans, Kings, Pacers, 76ers, Warriors
+2|ใครเคยเล่นให้ Hawks, Thunder, Lakers, Celtics, Rockets|Dennis Schroder,Al Horford,Jeff Teague,Russell Westbrook|Dennis Schroder เคยเล่นให้ Hawks, Thunder, Lakers, Celtics, Rockets
+2|ใครเคยเล่นให้ Bucks, Magic, Pistons, Clippers, 76ers|Tobias Harris,J.J. Redick,Brandon Jennings,Blake Griffin|Tobias Harris เคยเล่นให้ Bucks, Magic, Pistons, Clippers, 76ers
+1|ใครเคยเล่นให้ Raptors, Trail Blazers, Clippers|Norman Powell,DeMar DeRozan,Kyle Lowry,Robert Covington|Norman Powell เคยเล่นให้ Raptors, Trail Blazers, Clippers
+0|ใครเคยเล่นให้ Suns, Nets, Knicks|Mikal Bridges,Devin Booker,Cameron Johnson,OG Anunoby|Mikal Bridges เคยเล่นให้ Suns, Nets, Knicks
+0|ใครเคยเล่นให้ Raptors, Pacers|Pascal Siakam,Kyle Lowry,Tyrese Haliburton,OG Anunoby|Pascal Siakam เคยเล่นให้ Raptors, Pacers
+1|ใครเคยเล่นให้ Suns, Trail Blazers, Lakers|Deandre Ayton,Devin Booker,Jusuf Nurkic,Mikal Bridges|Deandre Ayton เคยเล่นให้ Suns, Trail Blazers, Lakers
+1|ใครเคยเล่นให้ Celtics, Grizzlies, Wizards, Lakers|Marcus Smart,Jaylen Brown,Jayson Tatum,Desmond Bane|Marcus Smart เคยเล่นให้ Celtics, Grizzlies, Wizards, Lakers`);
+add("เคยอยู่: ตำนาน",`
+1|ใครเคยเล่นให้ SuperSonics, Bucks, Lakers, Celtics, Heat|Gary Payton,Sam Cassell,Shawn Kemp,Glen Rice|Gary Payton เคยเล่นให้ SuperSonics, Bucks, Lakers, Celtics, Heat
+0|ใครเคยเล่นให้ 76ers, Suns, Rockets|Charles Barkley,Allen Iverson,Steve Nash,Clyde Drexler|Charles Barkley เคยเล่นให้ 76ers, Suns, Rockets
+1|ใครเคยเล่นให้ Knicks, SuperSonics, Magic|Patrick Ewing,Allan Houston,Shaquille O’Neal,Latrell Sprewell|Patrick Ewing เคยเล่นให้ Knicks, SuperSonics, Magic
+1|ใครเคยเล่นให้ Rockets, Raptors|Hakeem Olajuwon,Yao Ming,Clyde Drexler,Vince Carter|Hakeem Olajuwon เคยเล่นให้ Rockets, Raptors
+0|ใครเคยเล่นให้ Bulls, Wizards|Michael Jordan,Scottie Pippen,Dennis Rodman,Kobe Bryant|Michael Jordan เคยเล่นให้ Bulls, Wizards
+1|ใครเคยเล่นให้ Bulls, Rockets, Trail Blazers|Scottie Pippen,Michael Jordan,Clyde Drexler,Toni Kukoc|Scottie Pippen เคยเล่นให้ Bulls, Rockets, Trail Blazers
+1|ใครเคยเล่นให้ Pistons, Spurs, Bulls, Lakers, Mavericks|Dennis Rodman,Horace Grant,Ron Harper,Robert Horry|Dennis Rodman เคยเล่นให้ Pistons, Spurs, Bulls, Lakers, Mavericks
+2|ใครเคยเล่นให้ Hornets, Heat, Nets|Alonzo Mourning,Tim Hardaway,Larry Johnson,Dwyane Wade|Alonzo Mourning เคยเล่นให้ Hornets, Heat, Nets
+2|ใครเคยเล่นให้ Warriors, Bullets/Wizards, Kings, 76ers, Pistons|Chris Webber,Mitch Richmond,Juwan Howard,Allen Iverson|Chris Webber เคยเล่นให้ Warriors, Bullets/Wizards, Kings, 76ers, Pistons
+1|ใครเคยเล่นให้ Pistons, Magic, Suns, Clippers|Grant Hill,Tracy McGrady,Chauncey Billups,Steve Nash|Grant Hill เคยเล่นให้ Pistons, Magic, Suns, Clippers
+2|ใครเคยเล่นให้ Nuggets, Hawks, 76ers, Nets, Knicks, Rockets|Dikembe Mutombo,Marcus Camby,Alonzo Mourning,Theo Ratliff|Dikembe Mutombo เคยเล่นให้ Nuggets, Hawks, 76ers, Nets, Knicks, Rockets`);
+add("",`
+0|ฉายา “Air Jordan” คือใคร|Michael Jordan,Vince Carter,Julius Erving,Dominique Wilkins|“Air Jordan” คือฉายาของ Michael Jordan
+1|ฉายา “Dr. J” คือใคร|Julius Erving,Magic Johnson,George Gervin,Moses Malone|“Dr. J” คือฉายาของ Julius Erving
+2|ฉายา “The Human Highlight Film” คือใคร|Dominique Wilkins,Clyde Drexler,Julius Erving,Spud Webb|“The Human Highlight Film” คือฉายาของ Dominique Wilkins
+2|ฉายา “The Iceman” คือใคร|George Gervin,Isiah Thomas,Gary Payton,Reggie Miller|“The Iceman” คือฉายาของ George Gervin
+2|ฉายา “The Worm” คือใคร|Dennis Rodman,Charles Oakley,Ben Wallace,Bill Laimbeer|“The Worm” คือฉายาของ Dennis Rodman
+1|ฉายา “Sir Charles” คือใคร|Charles Barkley,Charles Oakley,Karl Malone,Chris Webber|“Sir Charles” คือฉายาของ Charles Barkley
+1|ฉายา “Penny” คือใคร|Anfernee Hardaway,Tim Hardaway,Grant Hill,Nick Anderson|“Penny” คือฉายาของ Anfernee Hardaway
+1|ฉายา “Vinsanity” คือใคร|Vince Carter,Tracy McGrady,Jason Richardson,Steve Francis|“Vinsanity” คือฉายาของ Vince Carter
+2|ฉายา “Big Shot Bob” คือใคร|Robert Horry,Bob Cousy,Chauncey Billups,Derek Fisher|“Big Shot Bob” คือฉายาของ Robert Horry
+2|ฉายา “Mr. Big Shot” คือใคร|Chauncey Billups,Robert Horry,Sam Cassell,Mike Bibby|“Mr. Big Shot” คือฉายาของ Chauncey Billups
+0|ฉายา “Wemby” คือใคร|Victor Wembanyama,Alex Sarr,Chet Holmgren,Rudy Gobert|“Wemby” คือฉายาของ Victor Wembanyama
+0|ฉายา “SGA” คือใคร|Shai Gilgeous-Alexander,Stephon Castle,Scoot Henderson,Scottie Barnes|“SGA” คือฉายาของ Shai Gilgeous-Alexander`);
+add("ทายทีม",`
+0|LeBron James · Anthony Davis · Austin Reaves เคยเล่นด้วยกันที่ทีมใด|Lakers,Pelicans,Cavaliers,Grizzlies|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+1|LeBron James · Zydrunas Ilgauskas · Anderson Varejao เคยเล่นด้วยกันที่ทีมใด|Cavaliers,Heat,Lakers,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Cavaliers
+2|LeBron James · Mario Chalmers · Udonis Haslem เคยเล่นด้วยกันที่ทีมใด|Heat,Cavaliers,Lakers,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Heat
+1|Stephen Curry · David Lee · Monta Ellis เคยเล่นด้วยกันที่ทีมใด|Warriors,Knicks,Bucks,Mavericks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Warriors
+1|Kobe Bryant · Ron Artest · Derek Fisher เคยเล่นด้วยกันที่ทีมใด|Lakers,Pacers,Rockets,Kings|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+2|Michael Jordan · Kwame Brown · Jerry Stackhouse เคยเล่นด้วยกันที่ทีมใด|Wizards,Bulls,Pistons,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Wizards
+2|Shaquille O’Neal · Steve Nash · Grant Hill เคยเล่นด้วยกันที่ทีมใด|Suns,Magic,Mavericks,Celtics|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Suns
+1|Kevin Garnett · Sam Cassell · Latrell Sprewell เคยเล่นด้วยกันที่ทีมใด|Timberwolves,Celtics,Knicks,Bucks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Timberwolves
+1|Dirk Nowitzki · Luka Doncic · Jalen Brunson เคยเล่นด้วยกันที่ทีมใด|Mavericks,Knicks,Lakers,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Mavericks
+2|Allen Iverson · Dikembe Mutombo · Aaron McKie เคยเล่นด้วยกันที่ทีมใด|76ers,Nuggets,Hawks,Pistons|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ 76ers
+1|Tracy McGrady · Yao Ming · Dikembe Mutombo เคยเล่นด้วยกันที่ทีมใด|Rockets,Magic,Knicks,Hawks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Rockets
+0|Russell Westbrook · Kevin Durant · Steven Adams เคยเล่นด้วยกันที่ทีมใด|Thunder,Rockets,Nets,Wizards|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Thunder
+1|James Harden · Joel Embiid · Tobias Harris เคยเล่นด้วยกันที่ทีมใด|76ers,Nets,Clippers,Pistons|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ 76ers
+1|Chris Paul · David West · Tyson Chandler เคยเล่นด้วยกันที่ทีมใด|Hornets,Clippers,Pacers,Knicks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Hornets
+2|Jason Kidd · Kenyon Martin · Richard Jefferson เคยเล่นด้วยกันที่ทีมใด|Nets,Nuggets,Mavericks,Suns|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Nets
+1|Gilbert Arenas · Caron Butler · Antawn Jamison เคยเล่นด้วยกันที่ทีมใด|Wizards,Warriors,Cavaliers,Lakers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Wizards
+2|Vlade Divac · Chris Webber · Jason Williams เคยเล่นด้วยกันที่ทีมใด|Kings,Grizzlies,Hornets,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Kings
+2|Gary Payton · Shawn Kemp · Detlef Schrempf เคยเล่นด้วยกันที่ทีมใด|SuperSonics,Pacers,Bucks,Trail Blazers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ SuperSonics
+2|Reggie Miller · Jermaine O’Neal · Ron Artest เคยเล่นด้วยกันที่ทีมใด|Pacers,Kings,Bulls,Heat|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pacers
+2|Patrick Ewing · John Starks · Charles Oakley เคยเล่นด้วยกันที่ทีมใด|Knicks,Bulls,Raptors,Magic|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Knicks
+1|Isiah Thomas · Joe Dumars · Bill Laimbeer เคยเล่นด้วยกันที่ทีมใด|Pistons,Bulls,Celtics,Hawks|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Pistons
+0|Larry Bird · Kevin McHale · Robert Parish เคยเล่นด้วยกันที่ทีมใด|Celtics,Bulls,Warriors,Timberwolves|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Celtics
+0|Magic Johnson · Kareem Abdul-Jabbar · James Worthy เคยเล่นด้วยกันที่ทีมใด|Lakers,Bucks,Celtics,Hornets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Lakers
+0|Kawhi Leonard · Tim Duncan · Danny Green เคยเล่นด้วยกันที่ทีมใด|Spurs,Raptors,Cavaliers,76ers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Spurs
+0|Jayson Tatum · Jaylen Brown · Derrick White เคยเล่นด้วยกันที่ทีมใด|Celtics,Spurs,Hawks,Nets|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Celtics
+1|Anthony Edwards · Julius Randle · Rudy Gobert เคยเล่นด้วยกันที่ทีมใด|Timberwolves,Knicks,Jazz,Lakers|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Timberwolves`);
+add("ประเทศ",`
+1|Franz Wagner มาจากประเทศใด|เยอรมนี,เซอร์เบีย,ฝรั่งเศส,แคนาดา|Franz Wagner มาจากเยอรมนี
+1|Dennis Schroder มาจากประเทศใด|เยอรมนี,อิตาลี,เซอร์เบีย,สาธารณรัฐโดมินิกัน|Dennis Schroder มาจากเยอรมนี
+1|RJ Barrett มาจากประเทศใด|แคนาดา,สาธารณรัฐโดมินิกัน,อาร์เจนตินา,ออสเตรเลีย|RJ Barrett มาจากแคนาดา
+2|Evan Fournier มาจากประเทศใด|ฝรั่งเศส,สเปน,สโลวีเนีย,เซอร์เบีย|Evan Fournier มาจากฝรั่งเศส
+2|Nicolas Batum มาจากประเทศใด|ฝรั่งเศส,สวิตเซอร์แลนด์,เยอรมนี,สโลวีเนีย|Nicolas Batum มาจากฝรั่งเศส
+0|Marc Gasol มาจากประเทศใด|สเปน,อิตาลี,สวิตเซอร์แลนด์,เยอรมนี|Marc Gasol มาจากสเปน
+1|Ricky Rubio มาจากประเทศใด|สเปน,แคนาดา,บราซิล,สวิตเซอร์แลนด์|Ricky Rubio มาจากสเปน
+2|Goran Dragic มาจากประเทศใด|สโลวีเนีย,สาธารณรัฐโดมินิกัน,เยอรมนี,อาร์เจนตินา|Goran Dragic มาจากสโลวีเนีย
+2|Peja Stojakovic มาจากประเทศใด|เซอร์เบีย,บราซิล,สาธารณรัฐโดมินิกัน,ออสเตรเลีย|Peja Stojakovic มาจากเซอร์เบีย
+1|Bogdan Bogdanovic มาจากประเทศใด|เซอร์เบีย,เยอรมนี,สเปน,บราซิล|Bogdan Bogdanovic มาจากเซอร์เบีย
+2|Andrew Bogut มาจากประเทศใด|ออสเตรเลีย,อิตาลี,เซอร์เบีย,ฝรั่งเศส|Andrew Bogut มาจากออสเตรเลีย
+2|Al Horford มาจากประเทศใด|สาธารณรัฐโดมินิกัน,อิตาลี,สเปน,เซอร์เบีย|Al Horford มาจากสาธารณรัฐโดมินิกัน
+2|Clint Capela มาจากประเทศใด|สวิตเซอร์แลนด์,อิตาลี,เซอร์เบีย,สโลวีเนีย|Clint Capela มาจากสวิตเซอร์แลนด์
+2|Luis Scola มาจากประเทศใด|อาร์เจนตินา,บราซิล,เซอร์เบีย,แคนาดา|Luis Scola มาจากอาร์เจนตินา`);
+add("มหาลัย",`
+1|Kyrie Irving เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Duke,UConn,Memphis,Georgia|Kyrie Irving มาจาก Duke
+2|Grant Hill เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Duke,Syracuse,Memphis,North Carolina|Grant Hill มาจาก Duke
+2|Kevin Love เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|UCLA,Syracuse,Louisville,North Carolina|Kevin Love มาจาก UCLA
+2|Blake Griffin เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Oklahoma,North Carolina,Florida State,UCLA|Blake Griffin มาจาก Oklahoma
+2|Devin Vassell เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Florida State,UCLA,Georgia,Michigan State|Devin Vassell มาจาก Florida State
+1|Anthony Edwards เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Georgia,Lehigh,Oklahoma,Michigan State|Anthony Edwards มาจาก Georgia
+2|Zach LaVine เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|UCLA,Georgia,Michigan State,Duke|Zach LaVine มาจาก UCLA
+1|Draymond Green เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Michigan State,Duke,UConn,Lehigh|Draymond Green มาจาก Michigan State
+1|Karl-Anthony Towns เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kentucky,Arizona,North Carolina,Kansas|Karl-Anthony Towns มาจาก Kentucky
+1|John Wall เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kentucky,North Carolina,Kansas,UConn|John Wall มาจาก Kentucky
+1|Joel Embiid เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kansas,Lehigh,Duke,UConn|Joel Embiid มาจาก Kansas
+2|Andrew Wiggins เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kansas,Kentucky,Michigan State,UConn|Andrew Wiggins มาจาก Kansas
+1|Vince Carter เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|North Carolina,UCLA,Louisville,Memphis|Vince Carter มาจาก North Carolina
+2|Ray Allen เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|UConn,Georgia,Kansas,Florida State|Ray Allen มาจาก UConn
+2|Paul Pierce เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Kansas,Duke,North Carolina,UConn|Paul Pierce มาจาก Kansas
+2|Derrick Rose เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Memphis,Syracuse,UCLA,Louisville|Derrick Rose มาจาก Memphis
+2|CJ McCollum เล่นบาสให้มหาวิทยาลัยใดก่อนเข้า NBA|Lehigh,Georgia,Kentucky,Michigan State|CJ McCollum มาจาก Lehigh`);
+add("ประเทศ",`
+1|Arvydas Sabonis มาจากประเทศใด|ลิทัวเนีย,กรีซ,อิตาลี,ญี่ปุ่น|Arvydas Sabonis มาจากลิทัวเนีย
+1|Jonas Valanciunas มาจากประเทศใด|ลิทัวเนีย,สเปน,ดีอาร์คองโก,แคนาดา|Jonas Valanciunas มาจากลิทัวเนีย
+2|Zydrunas Ilgauskas มาจากประเทศใด|ลิทัวเนีย,จอร์เจีย,ดีอาร์คองโก,ญี่ปุ่น|Zydrunas Ilgauskas มาจากลิทัวเนีย
+1|Toni Kukoc มาจากประเทศใด|โครเอเชีย,อิสราเอล,ฝรั่งเศส,แคนาดา|Toni Kukoc มาจากโครเอเชีย
+2|Drazen Petrovic มาจากประเทศใด|โครเอเชีย,ดีอาร์คองโก,โปแลนด์,จอร์เจีย|Drazen Petrovic มาจากโครเอเชีย
+2|Dario Saric มาจากประเทศใด|โครเอเชีย,เยอรมนี,จอร์เจีย,ดีอาร์คองโก|Dario Saric มาจากโครเอเชีย
+1|Vlade Divac มาจากประเทศใด|เซอร์เบีย,ฝรั่งเศส,อิสราเอล,โปแลนด์|Vlade Divac มาจากเซอร์เบีย
+1|Boban Marjanovic มาจากประเทศใด|เซอร์เบีย,ออสเตรเลีย,อิตาลี,สเปน|Boban Marjanovic มาจากเซอร์เบีย
+2|Detlef Schrempf มาจากประเทศใด|เยอรมนี,บราซิล,เกาหลีใต้,จีน|Detlef Schrempf มาจากเยอรมนี
+2|Daniel Theis มาจากประเทศใด|เยอรมนี,ญี่ปุ่น,กรีซ,สาธารณรัฐคองโก|Daniel Theis มาจากเยอรมนี
+1|Andrei Kirilenko มาจากประเทศใด|รัสเซีย,สหราชอาณาจักร,บราซิล,สเปน|Andrei Kirilenko มาจากรัสเซีย
+2|Timofey Mozgov มาจากประเทศใด|รัสเซีย,สาธารณรัฐคองโก,เม็กซิโก,ฝรั่งเศส|Timofey Mozgov มาจากรัสเซีย
+2|Hedo Turkoglu มาจากประเทศใด|ตุรกี,ฝรั่งเศส,โปแลนด์,ออสเตรเลีย|Hedo Turkoglu มาจากตุรกี
+2|Mehmet Okur มาจากประเทศใด|ตุรกี,เซอร์เบีย,แคนาดา,เกาหลีใต้|Mehmet Okur มาจากตุรกี
+2|Enes Kanter Freedom มาจากประเทศใด|ตุรกี,จอร์เจีย,บราซิล,สาธารณรัฐคองโก|Enes Kanter Freedom มาจากตุรกี
+1|Leandro Barbosa มาจากประเทศใด|บราซิล,ดีอาร์คองโก,ฝรั่งเศส,สเปน|Leandro Barbosa มาจากบราซิล
+1|Anderson Varejao มาจากประเทศใด|บราซิล,กรีซ,จีน,โปแลนด์|Anderson Varejao มาจากบราซิล
+2|Nene มาจากประเทศใด|บราซิล,อิสราเอล,อาร์เจนตินา,เยอรมนี|Nene มาจากบราซิล
+2|Andres Nocioni มาจากประเทศใด|อาร์เจนตินา,บราซิล,สเปน,โปแลนด์|Andres Nocioni มาจากอาร์เจนตินา
+1|Jose Calderon มาจากประเทศใด|สเปน,สหราชอาณาจักร,บราซิล,สวีเดน|Jose Calderon มาจากสเปน
+2|Serge Ibaka มาจากประเทศใด|สาธารณรัฐคองโก,แคนาดา,รัสเซีย,อิสราเอล|Serge Ibaka มาจากสาธารณรัฐคองโก
+2|Bismack Biyombo มาจากประเทศใด|ดีอาร์คองโก,จอร์เจีย,ลิทัวเนีย,สหราชอาณาจักร|Bismack Biyombo มาจากดีอาร์คองโก
+2|Luol Deng มาจากประเทศใด|สหราชอาณาจักร,ลิทัวเนีย,สวีเดน,เซอร์เบีย|Luol Deng มาจากสหราชอาณาจักร
+2|OG Anunoby มาจากประเทศใด|สหราชอาณาจักร,สเปน,อิตาลี,เยอรมนี|OG Anunoby มาจากสหราชอาณาจักร
+2|Marcin Gortat มาจากประเทศใด|โปแลนด์,เม็กซิโก,สวีเดน,บราซิล|Marcin Gortat มาจากโปแลนด์
+2|Jeremy Sochan มาจากประเทศใด|โปแลนด์,โครเอเชีย,ญี่ปุ่น,ลิทัวเนีย|Jeremy Sochan มาจากโปแลนด์
+2|Zaza Pachulia มาจากประเทศใด|จอร์เจีย,บราซิล,เกาหลีใต้,เม็กซิโก|Zaza Pachulia มาจากจอร์เจีย
+2|Goga Bitadze มาจากประเทศใด|จอร์เจีย,เกาหลีใต้,แคนาดา,สวีเดน|Goga Bitadze มาจากจอร์เจีย
+2|Omri Casspi มาจากประเทศใด|อิสราเอล,จีน,ตุรกี,บราซิล|Omri Casspi มาจากอิสราเอล
+2|Yuta Watanabe มาจากประเทศใด|ญี่ปุ่น,กรีซ,เม็กซิโก,สาธารณรัฐคองโก|Yuta Watanabe มาจากญี่ปุ่น
+1|Yi Jianlian มาจากประเทศใด|จีน,โครเอเชีย,ดีอาร์คองโก,แคนาดา|Yi Jianlian มาจากจีน
+1|Yang Hansen มาจากประเทศใด|จีน,สเปน,สวีเดน,เยอรมนี|Yang Hansen มาจากจีน
+2|Ha Seung-Jin มาจากประเทศใด|เกาหลีใต้,บราซิล,ญี่ปุ่น,ออสเตรเลีย|Ha Seung-Jin มาจากเกาหลีใต้
+1|Danilo Gallinari มาจากประเทศใด|อิตาลี,บราซิล,สวีเดน,ออสเตรเลีย|Danilo Gallinari มาจากอิตาลี
+1|Andrea Bargnani มาจากประเทศใด|อิตาลี,สาธารณรัฐคองโก,จอร์เจีย,เกาหลีใต้|Andrea Bargnani มาจากอิตาลี
+1|Marco Belinelli มาจากประเทศใด|อิตาลี,โครเอเชีย,ญี่ปุ่น,รัสเซีย|Marco Belinelli มาจากอิตาลี
+1|Boris Diaw มาจากประเทศใด|ฝรั่งเศส,ญี่ปุ่น,เยอรมนี,บราซิล|Boris Diaw มาจากฝรั่งเศส
+2|Joakim Noah มาจากประเทศใด|ฝรั่งเศส,บราซิล,สหราชอาณาจักร,ตุรกี|Joakim Noah มาจากฝรั่งเศส
+1|Zaccharie Risacher มาจากประเทศใด|ฝรั่งเศส,โครเอเชีย,ดีอาร์คองโก,อิตาลี|Zaccharie Risacher มาจากฝรั่งเศส
+2|Kelly Olynyk มาจากประเทศใด|แคนาดา,จอร์เจีย,อาร์เจนตินา,เซอร์เบีย|Kelly Olynyk มาจากแคนาดา
+1|Dillon Brooks มาจากประเทศใด|แคนาดา,อิตาลี,รัสเซีย,สหราชอาณาจักร|Dillon Brooks มาจากแคนาดา
+1|Lu Dort มาจากประเทศใด|แคนาดา,เซอร์เบีย,อาร์เจนตินา,เม็กซิโก|Lu Dort มาจากแคนาดา
+1|Patty Mills มาจากประเทศใด|ออสเตรเลีย,เซอร์เบีย,จอร์เจีย,ญี่ปุ่น|Patty Mills มาจากออสเตรเลีย
+1|Joe Ingles มาจากประเทศใด|ออสเตรเลีย,อิตาลี,ดีอาร์คองโก,โปแลนด์|Joe Ingles มาจากออสเตรเลีย
+2|Dyson Daniels มาจากประเทศใด|ออสเตรเลีย,เม็กซิโก,โครเอเชีย,อิตาลี|Dyson Daniels มาจากออสเตรเลีย
+2|Santi Aldama มาจากประเทศใด|สเปน,กรีซ,รัสเซีย,อิตาลี|Santi Aldama มาจากสเปน`);
+add("บอล",`
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1992-93|Manchester United,Manchester City,Liverpool,Blackburn|Manchester United คือแชมป์ฤดูกาล 1992-93
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1993-94|Manchester United,Chelsea,Manchester City,Leicester|Manchester United คือแชมป์ฤดูกาล 1993-94
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1994-95|Blackburn,Liverpool,Tottenham,Leicester|Blackburn คือแชมป์ฤดูกาล 1994-95
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1995-96|Manchester United,Arsenal,Leeds,Liverpool|Manchester United คือแชมป์ฤดูกาล 1995-96
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1996-97|Manchester United,Arsenal,Newcastle,Blackburn|Manchester United คือแชมป์ฤดูกาล 1996-97
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1997-98|Arsenal,Leeds,Manchester City,Chelsea|Arsenal คือแชมป์ฤดูกาล 1997-98
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1998-99|Manchester United,Leicester,Arsenal,Newcastle|Manchester United คือแชมป์ฤดูกาล 1998-99
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 1999-00|Manchester United,Arsenal,Manchester City,Newcastle|Manchester United คือแชมป์ฤดูกาล 1999-00
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2000-01|Manchester United,Leicester,Leeds,Arsenal|Manchester United คือแชมป์ฤดูกาล 2000-01
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2001-02|Arsenal,Manchester City,Newcastle,Chelsea|Arsenal คือแชมป์ฤดูกาล 2001-02
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2002-03|Manchester United,Tottenham,Arsenal,Newcastle|Manchester United คือแชมป์ฤดูกาล 2002-03
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2003-04|Arsenal,Chelsea,Leeds,Manchester City|Arsenal คือแชมป์ฤดูกาล 2003-04
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2004-05|Chelsea,Leeds,Arsenal,Tottenham|Chelsea คือแชมป์ฤดูกาล 2004-05
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2005-06|Chelsea,Manchester City,Leicester,Liverpool|Chelsea คือแชมป์ฤดูกาล 2005-06
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2006-07|Manchester United,Arsenal,Chelsea,Leeds|Manchester United คือแชมป์ฤดูกาล 2006-07
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2007-08|Manchester United,Arsenal,Leicester,Leeds|Manchester United คือแชมป์ฤดูกาล 2007-08
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2008-09|Manchester United,Chelsea,Blackburn,Liverpool|Manchester United คือแชมป์ฤดูกาล 2008-09
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2009-10|Chelsea,Blackburn,Manchester United,Arsenal|Chelsea คือแชมป์ฤดูกาล 2009-10
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2010-11|Manchester United,Newcastle,Manchester City,Blackburn|Manchester United คือแชมป์ฤดูกาล 2010-11
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2011-12|Manchester City,Arsenal,Blackburn,Newcastle|Manchester City คือแชมป์ฤดูกาล 2011-12
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2012-13|Manchester United,Blackburn,Newcastle,Liverpool|Manchester United คือแชมป์ฤดูกาล 2012-13
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2013-14|Manchester City,Manchester United,Tottenham,Leicester|Manchester City คือแชมป์ฤดูกาล 2013-14
+1|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2014-15|Chelsea,Liverpool,Arsenal,Newcastle|Chelsea คือแชมป์ฤดูกาล 2014-15
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2015-16|Leicester,Newcastle,Manchester City,Blackburn|Leicester คือแชมป์ฤดูกาล 2015-16
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2016-17|Chelsea,Leeds,Blackburn,Manchester City|Chelsea คือแชมป์ฤดูกาล 2016-17
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2017-18|Manchester City,Arsenal,Blackburn,Liverpool|Manchester City คือแชมป์ฤดูกาล 2017-18
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2018-19|Manchester City,Chelsea,Manchester United,Liverpool|Manchester City คือแชมป์ฤดูกาล 2018-19
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2019-20|Liverpool,Blackburn,Manchester United,Leicester|Liverpool คือแชมป์ฤดูกาล 2019-20
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2020-21|Manchester City,Blackburn,Leeds,Tottenham|Manchester City คือแชมป์ฤดูกาล 2020-21
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2021-22|Manchester City,Manchester United,Liverpool,Newcastle|Manchester City คือแชมป์ฤดูกาล 2021-22
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2022-23|Manchester City,Newcastle,Manchester United,Tottenham|Manchester City คือแชมป์ฤดูกาล 2022-23
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2023-24|Manchester City,Newcastle,Blackburn,Liverpool|Manchester City คือแชมป์ฤดูกาล 2023-24
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2024-25|Liverpool,Leicester,Leeds,Manchester City|Liverpool คือแชมป์ฤดูกาล 2024-25
+0|ทีมใดคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2025-26|Arsenal,Leicester,Liverpool,Tottenham|Arsenal คือแชมป์ฤดูกาล 2025-26
+0|สนามเหย้าของ Manchester United คือที่ใด|Old Trafford,Villa Park,Stadium of Light,Etihad Stadium|Manchester United เล่นที่ Old Trafford
+0|สนามเหย้าของ Liverpool คือที่ใด|Anfield,Stamford Bridge,Selhurst Park,London Stadium|Liverpool เล่นที่ Anfield
+0|สนามเหย้าของ Arsenal คือที่ใด|Emirates Stadium,Stamford Bridge,Etihad Stadium,Villa Park|Arsenal เล่นที่ Emirates Stadium
+0|สนามเหย้าของ Chelsea คือที่ใด|Stamford Bridge,London Stadium,St James’ Park,City Ground|Chelsea เล่นที่ Stamford Bridge
+0|สนามเหย้าของ Manchester City คือที่ใด|Etihad Stadium,Elland Road,Old Trafford,Craven Cottage|Manchester City เล่นที่ Etihad Stadium
+0|สนามเหย้าของ Newcastle คือที่ใด|St James’ Park,Elland Road,Anfield,Villa Park|Newcastle เล่นที่ St James’ Park
+0|สนามเหย้าของ Aston Villa คือที่ใด|Villa Park,Craven Cottage,London Stadium,Selhurst Park|Aston Villa เล่นที่ Villa Park
+0|สนามเหย้าของ Everton คือที่ใด|Hill Dickinson Stadium,Elland Road,City Ground,Villa Park|Everton เล่นที่ Hill Dickinson Stadium
+0|สนามเหย้าของ West Ham คือที่ใด|London Stadium,Old Trafford,Selhurst Park,Turf Moor|West Ham เล่นที่ London Stadium
+0|สนามเหย้าของ Crystal Palace คือที่ใด|Selhurst Park,Craven Cottage,London Stadium,Etihad Stadium|Crystal Palace เล่นที่ Selhurst Park
+0|สนามเหย้าของ Fulham คือที่ใด|Craven Cottage,City Ground,Emirates Stadium,London Stadium|Fulham เล่นที่ Craven Cottage
+0|สนามเหย้าของ Wolves คือที่ใด|Molineux,St James’ Park,Stadium of Light,City Ground|Wolves เล่นที่ Molineux
+0|สนามเหย้าของ Nottingham Forest คือที่ใด|City Ground,Turf Moor,Molineux,Selhurst Park|Nottingham Forest เล่นที่ City Ground
+0|สนามเหย้าของ Leeds คือที่ใด|Elland Road,Stadium of Light,Villa Park,Emirates Stadium|Leeds เล่นที่ Elland Road
+0|สนามเหย้าของ Sunderland คือที่ใด|Stadium of Light,Molineux,Stamford Bridge,London Stadium|Sunderland เล่นที่ Stadium of Light
+0|สนามเหย้าของ Burnley คือที่ใด|Turf Moor,Hill Dickinson Stadium,Etihad Stadium,Emirates Stadium|Burnley เล่นที่ Turf Moor
+0|ทีมใดมีฉายา The Red Devils|Manchester United,Burnley,Arsenal,Bournemouth|The Red Devils คือฉายาของ Manchester United
+0|ทีมใดมีฉายา The Gunners|Arsenal,Liverpool,Newcastle,Brentford|The Gunners คือฉายาของ Arsenal
+0|ทีมใดมีฉายา The Blues แห่ง Stamford Bridge|Chelsea,Manchester United,Bournemouth,Leicester|The Blues แห่ง Stamford Bridge คือฉายาของ Chelsea
+0|ทีมใดมีฉายา The Reds แห่ง Anfield|Liverpool,Fulham,Manchester United,Bournemouth|The Reds แห่ง Anfield คือฉายาของ Liverpool
+1|ทีมใดมีฉายา The Magpies|Newcastle,Chelsea,Manchester United,Aston Villa|The Magpies คือฉายาของ Newcastle
+1|ทีมใดมีฉายา The Toffees|Everton,Arsenal,Leicester,Manchester United|The Toffees คือฉายาของ Everton
+1|ทีมใดมีฉายา The Hammers|West Ham,Leicester,Manchester United,Burnley|The Hammers คือฉายาของ West Ham
+1|ทีมใดมีฉายา The Villans|Aston Villa,Brighton,Manchester United,Everton|The Villans คือฉายาของ Aston Villa
+1|ทีมใดมีฉายา The Foxes|Leicester,Brighton,West Ham,Bournemouth|The Foxes คือฉายาของ Leicester
+1|ทีมใดมีฉายา The Cherries|Bournemouth,Burnley,Everton,Liverpool|The Cherries คือฉายาของ Bournemouth
+1|ทีมใดมีฉายา The Bees|Brentford,Brighton,Aston Villa,Burnley|The Bees คือฉายาของ Brentford
+1|ทีมใดมีฉายา The Seagulls|Brighton,Liverpool,West Ham,Everton|The Seagulls คือฉายาของ Brighton
+1|ทีมใดมีฉายา The Cottagers|Fulham,Brighton,Chelsea,Everton|The Cottagers คือฉายาของ Fulham
+1|ทีมใดมีฉายา The Black Cats|Sunderland,Manchester United,Brentford,Aston Villa|The Black Cats คือฉายาของ Sunderland
+1|ทีมใดมีฉายา The Clarets|Burnley,Leicester,Fulham,Liverpool|The Clarets คือฉายาของ Burnley
+0|Mohamed Salah เป็นนักเตะชาติใด|อียิปต์,เวลส์,อิตาลี,แอลจีเรีย|Mohamed Salah เป็นนักเตะอียิปต์
+0|Erling Haaland เป็นนักเตะชาติใด|นอร์เวย์,อาร์เจนตินา,แอลจีเรีย,เซอร์เบีย|Erling Haaland เป็นนักเตะนอร์เวย์
+0|Son Heung-min เป็นนักเตะชาติใด|เกาหลีใต้,ฝรั่งเศส,อิตาลี,แอลจีเรีย|Son Heung-min เป็นนักเตะเกาหลีใต้
+0|Kevin De Bruyne เป็นนักเตะชาติใด|เบลเยียม,แอลจีเรีย,เนเธอร์แลนด์,บราซิล|Kevin De Bruyne เป็นนักเตะเบลเยียม
+0|Virgil van Dijk เป็นนักเตะชาติใด|เนเธอร์แลนด์,ไอวอรีโคสต์,นอร์เวย์,อาร์เจนตินา|Virgil van Dijk เป็นนักเตะเนเธอร์แลนด์
+0|Bruno Fernandes เป็นนักเตะชาติใด|โปรตุเกส,เบลเยียม,เวลส์,เซอร์เบีย|Bruno Fernandes เป็นนักเตะโปรตุเกส
+0|Thierry Henry เป็นนักเตะชาติใด|ฝรั่งเศส,เนเธอร์แลนด์,อาร์เจนตินา,เยอรมนี|Thierry Henry เป็นนักเตะฝรั่งเศส
+0|Didier Drogba เป็นนักเตะชาติใด|ไอวอรีโคสต์,นอร์เวย์,อิตาลี,อังกฤษ|Didier Drogba เป็นนักเตะไอวอรีโคสต์
+0|Sergio Agüero เป็นนักเตะชาติใด|อาร์เจนตินา,โปรตุเกส,เบลเยียม,สเปน|Sergio Agüero เป็นนักเตะอาร์เจนตินา
+0|Alisson Becker เป็นนักเตะชาติใด|บราซิล,นอร์เวย์,โปรตุเกส,เบลเยียม|Alisson Becker เป็นนักเตะบราซิล
+0|Rodri เป็นนักเตะชาติใด|สเปน,นอร์เวย์,อียิปต์,เกาหลีใต้|Rodri เป็นนักเตะสเปน
+0|Martin Ødegaard เป็นนักเตะชาติใด|นอร์เวย์,บราซิล,โปรตุเกส,อียิปต์|Martin Ødegaard เป็นนักเตะนอร์เวย์
+0|Dennis Bergkamp เป็นนักเตะชาติใด|เนเธอร์แลนด์,เบลเยียม,อังกฤษ,บราซิล|Dennis Bergkamp เป็นนักเตะเนเธอร์แลนด์
+0|Petr Čech เป็นนักเตะชาติใด|สาธารณรัฐเช็ก,โปรตุเกส,เซเนกัล,อาร์เจนตินา|Petr Čech เป็นนักเตะสาธารณรัฐเช็ก
+0|Nemanja Vidić เป็นนักเตะชาติใด|เซอร์เบีย,แอลจีเรีย,ฝรั่งเศส,บราซิล|Nemanja Vidić เป็นนักเตะเซอร์เบีย
+0|Ryan Giggs เป็นนักเตะชาติใด|เวลส์,อาร์เจนตินา,เซเนกัล,อังกฤษ|Ryan Giggs เป็นนักเตะเวลส์
+0|Sadio Mané เป็นนักเตะชาติใด|เซเนกัล,อียิปต์,แอลจีเรีย,ฝรั่งเศส|Sadio Mané เป็นนักเตะเซเนกัล
+0|Riyad Mahrez เป็นนักเตะชาติใด|แอลจีเรีย,เยอรมนี,นอร์เวย์,เกาหลีใต้|Riyad Mahrez เป็นนักเตะแอลจีเรีย
+0|พรีเมียร์ลีกปัจจุบันมีกี่ทีม|20,18,22,24|ลีกมี 20 ทีม
+0|หนึ่งทีมแข่งพรีเมียร์ลีกกี่นัดต่อฤดูกาล|38,34,36,42|เจอกันเหย้าเยือนกับอีก 19 ทีม
+0|ฤดูกาลหนึ่งมีทีมตกชั้นกี่ทีม|3,2,4,5|สามทีมท้ายตารางตกชั้น
+1|พรีเมียร์ลีกเริ่มฤดูกาลแรกเมื่อใด|1992-93,1990-91,1995-96,1988-89|เริ่มแข่งปี 1992
+0|ใครยิงประตูรวมในพรีเมียร์ลีกมากที่สุดตลอดกาล|Alan Shearer,Harry Kane,Wayne Rooney,Thierry Henry|Shearer ยิง 260 ประตู
+1|ใครลงเล่นพรีเมียร์ลีกมากนัดที่สุดตลอดกาล|James Milner,Gareth Barry,Ryan Giggs,Frank Lampard|Milner ทำลายสถิติของ Barry ในปี 2026
+1|ใครจ่ายแอสซิสต์รวมในพรีเมียร์ลีกมากที่สุด|Ryan Giggs,Cesc Fàbregas,Kevin De Bruyne,Wayne Rooney|Giggs ทำ 162 แอสซิสต์
+2|ใครเก็บคลีนชีตในพรีเมียร์ลีกมากที่สุด|Petr Čech,David James,Edwin van der Sar,David de Gea|Čech ทำได้ 202 นัด
+0|ทีมใดได้แชมป์แบบไม่แพ้ใครตลอดฤดูกาล|Arsenal,Manchester United,Chelsea,Liverpool|ทีม Invincibles ฤดูกาล 2003-04
+1|ทีมแรกที่เก็บได้ 100 แต้มในฤดูกาลเดียว|Manchester City,Chelsea,Liverpool,Manchester United|ฤดูกาล 2017-18
+0|ผู้จัดการทีมคนใดได้แชมป์พรีเมียร์ลีกมากที่สุด|Sir Alex Ferguson,Pep Guardiola,Arsène Wenger,José Mourinho|Ferguson ได้ 13 สมัย
+0|ใครคุม Arsenal คว้าแชมป์ฤดูกาล 2025-26|Mikel Arteta,Arsène Wenger,Unai Emery,Pep Guardiola|เป็นแชมป์แรกของสโมสรในรอบ 22 ปี
+1|ใครคุม Leicester คว้าแชมป์ฤดูกาล 2015-16|Claudio Ranieri,Nigel Pearson,Brendan Rodgers,Craig Shakespeare|หนึ่งในเทพนิยายของวงการ
+1|ใครคุม Liverpool คว้าแชมป์ฤดูกาล 2024-25|Arne Slot,Jürgen Klopp,Brendan Rodgers,Xabi Alonso|Slot ได้แชมป์ในฤดูกาลแรก
+0|ใครได้รองเท้าทองคำฤดูกาล 2025-26|Erling Haaland,Igor Thiago,Antoine Semenyo,Ollie Watkins|Haaland ยิง 27 ประตู
+1|ใครได้นักเตะยอดเยี่ยมพรีเมียร์ลีกฤดูกาล 2025-26|Bruno Fernandes,Erling Haaland,Declan Rice,David Raya|Fernandes ทำ 21 แอสซิสต์เป็นสถิติใหม่
+1|ใครยิง 36 ประตูในฤดูกาลเดียว|Erling Haaland,Mohamed Salah,Alan Shearer,Harry Kane|สถิติฤดูกาล 2022-23
+2|ใครยิงประตูเร็วที่สุดในประวัติศาสตร์พรีเมียร์ลีก|Shane Long,Ledley King,Alan Shearer,Christian Eriksen|ยิงได้ใน 7.69 วินาที
+0|ดาร์บีแมตช์ North London เป็นการเจอกันของ Arsenal กับทีมใด|Tottenham,Chelsea,West Ham,Fulham|Arsenal พบ Tottenham
+0|Merseyside Derby คือ Liverpool พบทีมใด|Everton,Manchester United,Manchester City,Leeds|สองทีมจากเมืองลิเวอร์พูล`);
+add("บอล",`
+0|ใครเคยเล่นให้ Southampton, Liverpool, Al-Nassr|Sadio Mané,Mohamed Salah,Roberto Firmino,Adam Lallana|Sadio Mané เคยเล่นให้ Southampton, Liverpool, Al-Nassr
+1|ใครเคยเล่นให้ Everton, Manchester United, DC United, Derby|Wayne Rooney,Phil Neville,Louis Saha,Marouane Fellaini|Wayne Rooney เคยเล่นให้ Everton, Manchester United, DC United, Derby
+0|ใครเคยเล่นให้ Monaco, Arsenal, Barcelona, New York Red Bulls|Thierry Henry,Cesc Fàbregas,Robert Pires,Patrick Vieira|Thierry Henry เคยเล่นให้ Monaco, Arsenal, Barcelona, New York Red Bulls
+0|ใครเคยเล่นให้ Manchester United, Real Madrid, LA Galaxy, PSG|David Beckham,Ryan Giggs,Michael Owen,Cristiano Ronaldo|David Beckham เคยเล่นให้ Manchester United, Real Madrid, LA Galaxy, PSG
+1|ใครเคยเล่นให้ West Ham, Chelsea, Manchester City, New York City|Frank Lampard,John Terry,Joe Cole,Ashley Cole|Frank Lampard เคยเล่นให้ West Ham, Chelsea, Manchester City, New York City
+1|ใครเคยเล่นให้ Liverpool, Real Madrid, Newcastle, Manchester United|Michael Owen,Steven Gerrard,Alan Smith,Xabi Alonso|Michael Owen เคยเล่นให้ Liverpool, Real Madrid, Newcastle, Manchester United
+2|ใครเคยเล่นให้ Arsenal, Manchester City, Real Madrid, Tottenham, Crystal Palace|Emmanuel Adebayor,Kolo Touré,Samir Nasri,Gaël Clichy|Emmanuel Adebayor เคยเล่นให้ Arsenal, Manchester City, Real Madrid, Tottenham, Crystal Palace
+1|ใครเคยเล่นให้ Southampton, Tottenham, Real Madrid, LAFC|Gareth Bale,Luka Modrić,Harry Kane,Theo Walcott|Gareth Bale เคยเล่นให้ Southampton, Tottenham, Real Madrid, LAFC
+1|ใครเคยเล่นให้ Chelsea, Wolfsburg, Manchester City, Napoli|Kevin De Bruyne,Eden Hazard,Romelu Lukaku,David Silva|Kevin De Bruyne เคยเล่นให้ Chelsea, Wolfsburg, Manchester City, Napoli
+1|ใครเคยเล่นให้ Chelsea, Everton, Manchester United, Inter, Roma|Romelu Lukaku,Juan Mata,Alexis Sánchez,Nemanja Matić|Romelu Lukaku เคยเล่นให้ Chelsea, Everton, Manchester United, Inter, Roma
+0|ใครเคยเล่นให้ Caen, Leicester, Chelsea, Al-Ittihad|N’Golo Kanté,Riyad Mahrez,Danny Drinkwater,Eden Hazard|N’Golo Kanté เคยเล่นให้ Caen, Leicester, Chelsea, Al-Ittihad
+1|ใครเคยเล่นให้ Basel, Chelsea, Fiorentina, Roma, Liverpool|Mohamed Salah,Sadio Mané,Xherdan Shaqiri,Naby Keïta|Mohamed Salah เคยเล่นให้ Basel, Chelsea, Fiorentina, Roma, Liverpool
+0|Salah · Mané · Firmino เคยเล่นด้วยกันที่ทีมใด|Liverpool,Chelsea,Arsenal,Roma|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Liverpool
+0|De Bruyne · Agüero · David Silva เคยเล่นด้วยกันที่ทีมใด|Manchester City,Chelsea,Napoli,Valencia|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Manchester City
+0|Henry · Bergkamp · Vieira เคยเล่นด้วยกันที่ทีมใด|Arsenal,Juventus,Ajax,Inter|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Arsenal
+0|Rooney · Ronaldo · Tevez เคยเล่นด้วยกันที่ทีมใด|Manchester United,Manchester City,Everton,Juventus|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Manchester United
+0|Lampard · Terry · Drogba เคยเล่นด้วยกันที่ทีมใด|Chelsea,West Ham,Marseille,Aston Villa|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Chelsea
+0|Kane · Son · Dele Alli เคยเล่นด้วยกันที่ทีมใด|Tottenham,Everton,Bayern Munich,Leicester|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Tottenham
+0|Vardy · Mahrez · Kanté เคยเล่นด้วยกันที่ทีมใด|Leicester,Chelsea,Manchester City,Southampton|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Leicester
+1|Shearer · Sutton · Tim Flowers เคยเล่นด้วยกันที่ทีมใด|Blackburn,Newcastle,Southampton,Norwich|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Blackburn
+1|Gerrard · Torres · Xabi Alonso เคยเล่นด้วยกันที่ทีมใด|Liverpool,Real Madrid,Chelsea,Atlético Madrid|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Liverpool
+1|Scholes · Giggs · Gary Neville เคยเล่นด้วยกันที่ทีมใด|Manchester United,Manchester City,Wigan,Leeds|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Manchester United
+1|Saka · Ødegaard · Declan Rice เคยเล่นด้วยกันที่ทีมใด|Arsenal,West Ham,Tottenham,Chelsea|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Arsenal
+0|Haaland · Rodri · Foden เคยเล่นด้วยกันที่ทีมใด|Manchester City,Borussia Dortmund,Atlético Madrid,Liverpool|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Manchester City
+2|Viduka · Kewell · Rio Ferdinand เคยเล่นด้วยกันที่ทีมใด|Leeds,Liverpool,West Ham,Middlesbrough|ทั้งหมดนี้เคยเป็นเพื่อนร่วมทีมกันที่ Leeds
+0|ฉายานักเตะ “CR7” คือใคร|Cristiano Ronaldo,Ricardo Carvalho,Ronaldinho,Raheem Sterling|“CR7” คือฉายาของ Cristiano Ronaldo
+0|ฉายานักเตะ “The Egyptian King” คือใคร|Mohamed Salah,Mohamed Elneny,Omar Marmoush,Riyad Mahrez|“The Egyptian King” คือฉายาของ Mohamed Salah
+1|ฉายานักเตะ “King Eric” คือใคร|Eric Cantona,Eric Dier,Eric Bailly,Christian Eriksen|“King Eric” คือฉายาของ Eric Cantona
+1|ฉายานักเตะ “El Niño” คือใคร|Fernando Torres,Sergio Agüero,Luis Suárez,Diego Costa|“El Niño” คือฉายาของ Fernando Torres
+1|ฉายานักเตะ “Chicharito” คือใคร|Javier Hernández,Carlos Vela,Raúl Jiménez,Carlos Tevez|“Chicharito” คือฉายาของ Javier Hernández
+2|ฉายานักเตะ “The Non-Flying Dutchman” คือใคร|Dennis Bergkamp,Ruud van Nistelrooy,Robin van Persie,Marc Overmars|“The Non-Flying Dutchman” คือฉายาของ Dennis Bergkamp
+2|ฉายานักเตะ “The Baby-faced Assassin” คือใคร|Ole Gunnar Solskjær,Michael Owen,David Beckham,Paul Scholes|“The Baby-faced Assassin” คือฉายาของ Ole Gunnar Solskjær
+1|ฉายานักเตะ “Kun” คือใคร|Sergio Agüero,Carlos Tevez,Gabriel Jesus,Julián Álvarez|“Kun” คือฉายาของ Sergio Agüero
+0|Mohamed Salah กับ Liverpool ใส่เสื้อเบอร์ใด|11,9,10,7|คำตอบคือเบอร์ 11
+0|Erling Haaland กับ Manchester City ใส่เสื้อเบอร์ใด|9,10,19,17|คำตอบคือเบอร์ 9
+1|Thierry Henry กับ Arsenal ใส่เสื้อเบอร์ใด|14,9,10,12|คำตอบคือเบอร์ 14
+0|Steven Gerrard กับ Liverpool ใส่เสื้อเบอร์ใด|8,4,6,10|คำตอบคือเบอร์ 8
+1|Frank Lampard กับ Chelsea ใส่เสื้อเบอร์ใด|8,6,4,11|คำตอบคือเบอร์ 8
+1|John Terry กับ Chelsea ใส่เสื้อเบอร์ใด|26,5,6,4|คำตอบคือเบอร์ 26
+0|Kevin De Bruyne กับ Manchester City ใส่เสื้อเบอร์ใด|17,8,10,21|คำตอบคือเบอร์ 17
+1|Ryan Giggs กับ Manchester United ใส่เสื้อเบอร์ใด|11,7,10,13|คำตอบคือเบอร์ 11
+0|Bukayo Saka กับ Arsenal ใส่เสื้อเบอร์ใด|7,11,10,19|คำตอบคือเบอร์ 7
+0|Son Heung-min กับ Tottenham ใส่เสื้อเบอร์ใด|7,10,9,11|คำตอบคือเบอร์ 7
+1|ใครทำแฮตทริกเร็วที่สุดในพรีเมียร์ลีก|Sadio Mané,Robbie Fowler,Sergio Agüero,Erling Haaland|ใช้เวลา 2 นาที 56 วินาที ในปี 2015
+0|ใครยิงประตูชัยให้ Man City คว้าแชมป์นาทีสุดท้ายปี 2012|Sergio Agüero,Edin Džeko,Mario Balotelli,Yaya Touré|ประตูใส่ QPR
+1|สกอร์ชนะขาดที่สุด 9-0 ของ Man United ในปี 1995 เจอทีมใด|Ipswich,Southampton,Bournemouth,Watford|United ชนะ Ipswich 9-0
+2|ใครยิง 5 ประตูในครึ่งหลังของเกมที่ Tottenham ชนะ Wigan 9-1|Jermain Defoe,Peter Crouch,Robbie Keane,Aaron Lennon|เกิดขึ้นในปี 2009
+1|ทีมใดมีแต้มน้อยที่สุดในหนึ่งฤดูกาล (11 แต้ม)|Derby,Sheffield United,Sunderland,Huddersfield|ฤดูกาล 2007-08
+0|ทีมใดได้แชมป์พรีเมียร์ลีกมากที่สุด|Manchester United,Manchester City,Chelsea,Arsenal|United ได้ 13 สมัย
+2|ผู้รักษาประตูคนใดโหม่งประตูชัยให้ Liverpool จากลูกเตะมุมในปี 2021|Alisson Becker,Caoimhin Kelleher,Adrián,Pepe Reina|โหม่งใส่ West Brom
+1|ใครได้รองเท้าทองคำฤดูกาล 2022-23|Erling Haaland,Harry Kane,Ivan Toney,Mohamed Salah|ยิง 36 ประตู
+1|ใครได้รองเท้าทองคำฤดูกาล 2023-24|Erling Haaland,Cole Palmer,Alexander Isak,Ollie Watkins|ยิง 27 ประตู
+1|ใครได้รองเท้าทองคำฤดูกาล 2024-25|Mohamed Salah,Alexander Isak,Erling Haaland,Chris Wood|ยิง 29 ประตู
+2|ใครได้รองเท้าทองคำร่วมฤดูกาล 2018-19 พร้อม Salah และ Mané|Pierre-Emerick Aubameyang,Sergio Agüero,Harry Kane,Jamie Vardy|สามคนยิงคนละ 22 ประตู
+1|ผู้จัดการทีมคนใดได้ฉายา The Special One|José Mourinho,Pep Guardiola,Jürgen Klopp,Antonio Conte|Mourinho เรียกตัวเองแบบนั้นในปี 2004
+0|ผู้จัดการทีมคนใดพา Liverpool คว้าแชมป์ฤดูกาล 2019-20|Jürgen Klopp,Rafael Benítez,Arne Slot,Brendan Rodgers|แชมป์ลีกสูงสุดแรกในรอบ 30 ปี
+1|ใครคุม Chelsea คว้าแชมป์ฤดูกาล 2016-17|Antonio Conte,José Mourinho,Carlo Ancelotti,Maurizio Sarri|Conte ได้แชมป์ในฤดูกาลแรก
+1|ใครคุม Manchester City คว้าแชมป์ฤดูกาล 2013-14|Manuel Pellegrini,Roberto Mancini,Pep Guardiola,Mark Hughes|ปีแรกของ Pellegrini
+1|Cole Palmer เป็นนักเตะชาติใด|อังกฤษ,สวีเดน,โปรตุเกส,นอร์เวย์|Cole Palmer เป็นนักเตะอังกฤษ
+1|Alexander Isak เป็นนักเตะชาติใด|สวีเดน,นอร์เวย์,โกตดิวัวร์,อาร์เจนตินา|Alexander Isak เป็นนักเตะสวีเดน
+1|Christian Eriksen เป็นนักเตะชาติใด|เดนมาร์ก,โกตดิวัวร์,นอร์เวย์,เนเธอร์แลนด์|Christian Eriksen เป็นนักเตะเดนมาร์ก
+1|Luis Suárez เป็นนักเตะชาติใด|อุรุกวัย,โกตดิวัวร์,อาร์เจนตินา,โคลอมเบีย|Luis Suárez เป็นนักเตะอุรุกวัย
+1|Michael Essien เป็นนักเตะชาติใด|กานา,อังกฤษ,โคลอมเบีย,บราซิล|Michael Essien เป็นนักเตะกานา
+1|Moisés Caicedo เป็นนักเตะชาติใด|เอกวาดอร์,เนเธอร์แลนด์,อุรุกวัย,บราซิล|Moisés Caicedo เป็นนักเตะเอกวาดอร์
+1|Florian Wirtz เป็นนักเตะชาติใด|เยอรมนี,โปรตุเกส,อุรุกวัย,อังกฤษ|Florian Wirtz เป็นนักเตะเยอรมนี
+1|Zlatan Ibrahimović เป็นนักเตะชาติใด|สวีเดน,บราซิล,อังกฤษ,เนเธอร์แลนด์|Zlatan Ibrahimović เป็นนักเตะสวีเดน
+1|Peter Schmeichel เป็นนักเตะชาติใด|เดนมาร์ก,สเปน,อาร์เจนตินา,โคลอมเบีย|Peter Schmeichel เป็นนักเตะเดนมาร์ก
+1|William Saliba เป็นนักเตะชาติใด|ฝรั่งเศส,โปรตุเกส,สเปน,กานา|William Saliba เป็นนักเตะฝรั่งเศส
+1|Declan Rice เป็นนักเตะชาติใด|อังกฤษ,เบลเยียม,เดนมาร์ก,อุรุกวัย|Declan Rice เป็นนักเตะอังกฤษ
+1|Rúben Dias เป็นนักเตะชาติใด|โปรตุเกส,โคลอมเบีย,เบลเยียม,เดนมาร์ก|Rúben Dias เป็นนักเตะโปรตุเกส
+1|Luis Díaz เป็นนักเตะชาติใด|โคลอมเบีย,สวีเดน,เบลเยียม,อังกฤษ|Luis Díaz เป็นนักเตะโคลอมเบีย
+1|Jérémy Doku เป็นนักเตะชาติใด|เบลเยียม,เนเธอร์แลนด์,โปรตุเกส,บราซิล|Jérémy Doku เป็นนักเตะเบลเยียม
+1|Alexis Mac Allister เป็นนักเตะชาติใด|อาร์เจนตินา,ฝรั่งเศส,กานา,อุรุกวัย|Alexis Mac Allister เป็นนักเตะอาร์เจนตินา`);
 const $=id=>document.getElementById(id);
 let i=0,s=0,k=0;
 const ALL=[...Q];
 function start(list,n){
-  const t=[...list].sort(()=>Math.random()-.5).slice(0,n).sort((x,y)=>R[x[0]]-R[y[0]]);
+  const t=[...list].sort(()=>Math.random()-.5).slice(0,n);
   Q.length=0;Q.push(...t);i=0;s=0;k=0;$("opts").className="";show();
 }
 function menu(){
   $("score").textContent=0;$("fill").style.width=0;
   $("meta").textContent="";$("why").textContent="";$("next").hidden=true;
   $("q").textContent="เลือกหมวดแล้วลงสนามกัน";
-  const by=c=>ALL.filter(x=>x[4]===c),nick=x=>x[1].startsWith("ฉายา");
+  const NBA=ALL.filter(x=>x[4]!=="บอล"),by=c=>ALL.filter(x=>x[4]===c),nick=x=>x[1].startsWith("ฉายา");
   $("opts").className="grid";
-  $("opts").replaceChildren(...[["🏀 สุ่มรวมทุกหมวด",ALL,20],["🏆 ตำนานและแชมป์",ALL.filter(x=>!x[4]&&!nick(x))],["😎 ฉายา",ALL.filter(nick)],["📏 กฎ",by("กฎ")],["🔥 ท่าไม้ตาย",by("ท่าไม้ตาย")],["🔁 ชื่อทีมเดิม",by("ชื่อทีมเดิม")],["🏟️ สนาม",by("สนาม")],["🥇 คู่ชิงไฟนอล",by("ไฟนอล")],["✈️ ใครย้ายทีม",by("ย้ายทีม")],["🧳 เคยอยู่ทีม ดาวยุคนี้",by("เคยอยู่: ยุคนี้"),by("เคยอยู่: ยุคนี้").length],["👑 เคยอยู่ทีม ยุค 2000+",by("เคยอยู่: ตำนาน"),by("เคยอยู่: ตำนาน").length],["💪 มาราธอน",ALL]].map(([t,l,n])=>{
-    const c=n||(l===ALL?ALL.length:Math.min(10,l.length));
-    const b=document.createElement("button");b.className="menu";b.textContent=`${t}\n${c} ข้อ`;b.onclick=()=>start(l,c);return b;}),btn("🤼 จัดทีมแข่งกับเพื่อน (2 คน)",draft));
+  $("opts").replaceChildren(...[["🏀 สุ่มรวมทุกหมวด",NBA,20],["🎲 สุ่มชุดกลาง",NBA,50],["🎯 สุ่มชุดใหญ่",NBA,100],["🏆 ตำนานและแชมป์",ALL.filter(x=>!x[4]&&!nick(x))],["😎 ฉายา",ALL.filter(nick)],["📏 กฎ",by("กฎ")],["🔥 ท่าไม้ตาย",by("ท่าไม้ตาย")],["🔁 ชื่อทีมเดิม",by("ชื่อทีมเดิม")],["🏟️ สนาม",by("สนาม")],["🥇 คู่ชิงไฟนอล",by("ไฟนอล")],["✈️ ใครย้ายทีม",by("ย้ายทีม")],["🧳 เคยอยู่ทีม ดาวยุคนี้",by("เคยอยู่: ยุคนี้"),by("เคยอยู่: ยุคนี้").length],["👑 เคยอยู่ทีม ตำนาน",by("เคยอยู่: ตำนาน"),by("เคยอยู่: ตำนาน").length],["🌟 MVP ฤดูกาล",by("MVP")],["🎖️ Finals MVP",by("Finals MVP")],["🎓 ดราฟต์",by("ดราฟต์")],["👕 เบอร์เสื้อ",by("เบอร์เสื้อ")],["📊 สถิติตลอดกาล",by("สถิติ")],["🤝 ทายทีมจากแก๊งเพื่อน",by("ทายทีม"),15],["🌍 มาจากประเทศอะไร",by("ประเทศ"),20],["🎒 มหาลัยเก่า",by("มหาลัย")],["💪 มาราธอน NBA",NBA],["⚽ พรีเมียร์ลีก",by("บอล"),20],["⚽ พรีเมียร์ลีก ชุดใหญ่",by("บอล"),50],["🏟️ พรีเมียร์ลีกครบชุด",by("บอล"),by("บอล").length]].map(([t,l,n])=>{
+    const c=n||(l===NBA?NBA.length:Math.min(10,l.length));
+    const b=document.createElement("button");b.className="menu";b.textContent=`${t}\n${c} ข้อ`;b.onclick=()=>start(l,c);return b;}),btn("🏆 เรียงแชมป์ตามปี",()=>timeline([1])),btn("🌟 เรียง MVP ตามปี",()=>timeline([2])),btn("🔥 แชมป์ + MVP ปีเดียวกัน",()=>timeline([1,2])),btn("🤼 จัดทีมแข่งกับเพื่อน (2 คน)",draft));
 }
 function show(){
   const [lv,q,a]=Q[i];
@@ -237,6 +875,35 @@ function pick(b){
   $("score").textContent=s;
   $("why").textContent=(good?"ถูกต้อง! ":"ยังไม่ถูก ")+Q[i][3]+(k>=3?` 🔥 ถูกติดกัน ${k} ข้อ`:"");
   $("next").textContent=i<Q.length-1?"ข้อต่อไป":"ดูคะแนน";$("next").hidden=false;
+}
+// เกมเรียงปี: ปี, แชมป์, MVP ฤดูกาลปกติ (ปี 2016 = ฤดูกาล 2015-16)
+const H=`2000,Lakers,Shaquille O’Neal;2001,Lakers,Allen Iverson;2002,Lakers,Tim Duncan;2003,Spurs,Tim Duncan;2004,Pistons,Kevin Garnett;2005,Spurs,Steve Nash;2006,Heat,Steve Nash;2007,Spurs,Dirk Nowitzki;2008,Celtics,Kobe Bryant;2009,Lakers,LeBron James;2010,Lakers,LeBron James;2011,Mavericks,Derrick Rose;2012,Heat,LeBron James;2013,Heat,LeBron James;2014,Spurs,Kevin Durant;2015,Warriors,Stephen Curry;2016,Cavaliers,Stephen Curry;2017,Warriors,Russell Westbrook;2018,Warriors,James Harden;2019,Raptors,Giannis Antetokounmpo;2020,Lakers,Giannis Antetokounmpo;2021,Bucks,Nikola Jokic;2022,Warriors,Nikola Jokic;2023,Nuggets,Joel Embiid;2024,Celtics,Nikola Jokic;2025,Thunder,Shai Gilgeous-Alexander;2026,Knicks,Shai Gilgeous-Alexander`.split(";").map(r=>r.split(","));
+const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+// cols: 1 = แชมป์, 2 = MVP
+function timeline(cols){
+  const name={1:"แชมป์",2:"MVP"};
+  const slots=H.flatMap(y=>cols.map(c=>({y:y[0],c,ans:y[c],pick:""})));
+  const pool={};cols.forEach(c=>pool[c]=[...new Set(H.map(h=>h[c]))].sort());
+  let open=null,done=false;
+  $("next").hidden=true;$("opts").className="";
+  function draw(){
+    const filled=slots.filter(x=>x.pick).length,right=slots.filter(x=>x.pick===x.ans).length;
+    $("score").textContent=done?right:0;$("fill").style.width=100*filled/slots.length+"%";
+    $("meta").textContent=done?"ผลการตอบ":`ตอบแล้ว ${filled} จาก ${slots.length} ช่อง`;
+    $("q").textContent=done?`ถูก ${right} จาก ${slots.length} ช่อง`:"แตะปีไหนก็ได้ แล้วเลือกคำตอบ";
+    $("why").textContent="";
+    const rows=slots.flatMap(x=>{
+      const t=`${x.y} ${name[x.c]}: ${x.pick||"______"}`;
+      const b=btn(t,()=>{open=open===x?null:x;draw()});
+      b.className="pk slot"+(x===open?" now":"");
+      if(done){const ok=x.pick===x.ans;b.className="pk slot "+(ok?"ok":"no");b.textContent=t+(ok?" ✓":` ✗ (เฉลย: ${x.ans})`);b.disabled=true}
+      if(x!==open||done)return [b];
+      return [b,...pool[x.c].map(v=>{const o=btn(v,()=>{x.pick=v;open=null;draw()});o.className="pk chip";return o})];
+    });
+    const end=done?[btn("เล่นอีกรอบ",()=>timeline(cols))]:filled?[btn(`ตรวจคำตอบ (ตอบแล้ว ${filled}/${slots.length})`,()=>{done=true;open=null;draw();window.scrollTo(0,0)})]:[];
+    $("opts").replaceChildren(...rows,...end,btn("กลับหน้าหลัก",menu));
+  }
+  draw();window.scrollTo(0,0);
 }
 const POS=["PG","SG","SF","PF","C"];
 const P=`LeBron James,SF PF PG,99;Stephen Curry,PG,96;Kobe Bryant,SG,96;Shaquille O’Neal,C,96;Tim Duncan,PF C,95;Kevin Durant,SF PF,95;Nikola Jokic,C,95;Giannis Antetokounmpo,PF C,94;Dirk Nowitzki,PF,91;Kevin Garnett,PF C,91;Dwyane Wade,SG,91;Luka Doncic,PG SG,93;Kawhi Leonard,SF,90;James Harden,SG PG,90;Allen Iverson,SG PG,88;Chris Paul,PG,89;Shai Gilgeous-Alexander,PG SG,94;Joel Embiid,C,90;Anthony Davis,PF C,89;Damian Lillard,PG,87;Kyrie Irving,PG SG,87;Victor Wembanyama,C PF,92;Jayson Tatum,SF PF,89;Anthony Edwards,SG,89;Steve Nash,PG,89;Jimmy Butler,SF SG,89;Paul George,SF SG,88;Devin Booker,SG PG,89;Yao Ming,C,87;Jalen Brunson,PG,90`.split(";").map(r=>{const [n,p,v]=r.split(",");return{n,p:p.split(" "),v:+v}});
